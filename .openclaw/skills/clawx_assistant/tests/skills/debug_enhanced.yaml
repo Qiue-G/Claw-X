@@ -1,0 +1,11 @@
+---
+name: "debug_enhanced_test"
+description: "测试 debug_enhanced 系统诊断"
+skill: "debug_enhanced"
+args:
+  target: "system"
+assert:
+  success: true
+  output_non_empty: true
+  fields_exist:
+    - "output|result"

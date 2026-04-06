@@ -1,0 +1,8 @@
+---
+name: "git_status_test"
+description: "测试 git_status_handler 基本功能"
+skill: "git_status_handler"
+args: {}
+assert:
+  fields_exist:
+    - "output|result"

@@ -1,0 +1,11 @@
+---
+name: "find_files_test"
+description: "测试 find_files_handler 基本功能"
+skill: "find_files_handler"
+args:
+  pattern: "*.py"
+assert:
+  success: true
+  output_non_empty: true
+  fields_exist:
+    - "output|result"

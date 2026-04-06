@@ -1,0 +1,11 @@
+---
+name: "git_merge_test"
+description: "测试 git_merge 合并功能"
+skill: "git_merge"
+args:
+  branch: "main"
+assert:
+  success: true
+  output_non_empty: true
+  fields_exist:
+    - "output|result"

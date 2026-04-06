@@ -1,0 +1,36 @@
+{
+  "id": "session_1775269925_044ebb32",
+  "user_id": {
+    "id": "concurrent_1",
+    "agent_type": "EnhancedSuXiao",
+    "created_at": "2026-04-04T10:32:05",
+    "messages": [],
+    "status": "active"
+  },
+  "agent_type": null,
+  "created_at": "2026-04-04T10:32:05.083543",
+  "updated_at": "2026-04-04T10:32:05.083589",
+  "start_time": 1775269925.0835493,
+  "metadata": {},
+  "messages": [
+    {
+      "role": "concurrent_0",
+      "content": {
+        "role": "user",
+        "content": "Message from thread 0",
+        "timestamp": 1775269925.0835836
+      },
+      "timestamp": "2026-04-04T10:32:05.083586",
+      "metadata": {}
+    }
+  ],
+  "context": {},
+  "memory_snapshot": {
+    "short_term": [],
+    "working": {},
+    "long_term": {}
+  },
+  "tools_used": [],
+  "evolution_snapshot": null,
+  "status": "active"
+}

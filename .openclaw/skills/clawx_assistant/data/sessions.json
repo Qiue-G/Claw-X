@@ -1,0 +1,164 @@
+{
+  "default_user": {
+    "id": "default_user",
+    "history": [
+      {
+        "role": "user",
+        "content": "Show me git status and check code performance",
+        "timestamp": "2026-04-05T21:33:36.989024"
+      },
+      {
+        "role": "assistant",
+        "content": "Error: Command code_analyzer not found\n\nError: Command system_monitor not found",
+        "timestamp": "2026-04-05T21:33:36.989028"
+      },
+      {
+        "role": "user",
+        "content": "Show me git status and check code performance",
+        "timestamp": "2026-04-05T21:34:13.452723"
+      },
+      {
+        "role": "assistant",
+        "content": "Error: Command debug_enhanced not found\n\nError: Command git_status_handler not found\n\nError: Command bash_command_handler not found",
+        "timestamp": "2026-04-05T21:34:13.452729"
+      },
+      {
+        "role": "user",
+        "content": "Show me git status and check code performance",
+        "timestamp": "2026-04-05T21:35:36.731950"
+      },
+      {
+        "role": "assistant",
+        "content": "Error: debug_enhanced_command() got an unexpected keyword argument 'query'\n\nError: Command git_status_handler not found\n\nError: Command bash_command_handler not found",
+        "timestamp": "2026-04-05T21:35:36.731953"
+      },
+      {
+        "role": "user",
+        "content": "Show me git status and check code performance",
+        "timestamp": "2026-04-05T21:36:27.957175"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"timestamp\": \"2026-04-05T21:36:27.701458\",\n  \"system_status\": \"warning\",\n  \"issues\": [\n    \"磁盘 /media/qiu/文档 使用率：82%\"\n  ],\n  \"suggestions\": [],\n  \"details\": {\n    \"system\": {\n      \"system\": {\n        \"cpu\": \"35.7%\",\n        \"memory\": \"1326.5/15827.6 MiB\",\n        \"disk\": {\n          \"total\": \"28G\",\n          \"used\": \"11G\",\n          \"available\": \"17G\",\n          \"usage\": \"38%\"\n        }\n      },\n      \"processes\": [\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"38.2\",\n          \"memory\": \"0.1\",\n          \"command\": \"python3 /home/qiu/Git -project/claw-x/.openclaw/skills/clawx_assistant/clawx_integration.py\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"21.4\",\n          \"memory\": \"4.1\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"6.8\",\n          \"memory\": \"3.3\",\n          \"command\": \"/usr/share/trae-cn/trae-cn --type=zygote --crashpad-handler-pid=1017172\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"6.1\",\n          \"memory\": \"1.0\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"3.7\",\n          \"memory\": \"1.9\",\n          \"command\": \"/proc/self/exe --type=utility --utility-sub-type=basil.mojom.NativeExtensionService --lang=zh-CN --service-sandbox-type=none --vscode-crash-reporter-process-type=ai --crashpad-handler-pid=1126803 --enable-crash-reporter=e0752266-72ef-4c3a-9078-0450a543f20f,no_channel --user-data-dir=/home/qiu/.config/Trae --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,12658313835731303200,2330041555351229906,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708997556373682\"\n        }\n      ],\n      \"issues\": [\n        \"磁盘 /media/qiu/文档 使用率：82%\"\n      ],\n      \"suggestions\": []\n    }\n  }\n}\n\nError: Command git_status_handler not found\n\nError: Command bash_command_handler not found",
+        "timestamp": "2026-04-05T21:36:27.957178"
+      },
+      {
+        "role": "user",
+        "content": "Show me git status and check code performance",
+        "timestamp": "2026-04-05T21:36:59.583270"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"timestamp\": \"2026-04-05T21:36:59.294925\",\n  \"system_status\": \"warning\",\n  \"issues\": [\n    \"磁盘 /media/qiu/文档 使用率：82%\"\n  ],\n  \"suggestions\": [],\n  \"details\": {\n    \"system\": {\n      \"system\": {\n        \"cpu\": \"2.8%\",\n        \"memory\": \"1394.4/15827.6 MiB\",\n        \"disk\": {\n          \"total\": \"28G\",\n          \"used\": \"11G\",\n          \"available\": \"17G\",\n          \"usage\": \"38%\"\n        }\n      },\n      \"processes\": [\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"39.0\",\n          \"memory\": \"0.1\",\n          \"command\": \"python3 /home/qiu/Git -project/claw-x/.openclaw/skills/clawx_assistant/clawx_integration.py\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"23.1\",\n          \"memory\": \"3.9\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"6.8\",\n          \"memory\": \"3.2\",\n          \"command\": \"/usr/share/trae-cn/trae-cn --type=zygote --crashpad-handler-pid=1017172\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"6.0\",\n          \"memory\": \"1.0\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"3.6\",\n          \"memory\": \"1.9\",\n          \"command\": \"/proc/self/exe --type=utility --utility-sub-type=basil.mojom.NativeExtensionService --lang=zh-CN --service-sandbox-type=none --vscode-crash-reporter-process-type=ai --crashpad-handler-pid=1126803 --enable-crash-reporter=e0752266-72ef-4c3a-9078-0450a543f20f,no_channel --user-data-dir=/home/qiu/.config/Trae --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,12658313835731303200,2330041555351229906,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708997556373682\"\n        }\n      ],\n      \"issues\": [\n        \"磁盘 /media/qiu/文档 使用率：82%\"\n      ],\n      \"suggestions\": []\n    }\n  }\n}\n\n{'error': '❌ Git 未安装或不在 PATH 中'}\n\n{'error': '请指定要执行的命令，用法: /bash --cmd \"command\"'}",
+        "timestamp": "2026-04-05T21:36:59.583276"
+      },
+      {
+        "role": "user",
+        "content": "帮我查看系统状态",
+        "timestamp": "2026-04-05T21:39:48.134095"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"timestamp\": \"2026-04-05T21:39:47.845152\",\n  \"system_status\": \"warning\",\n  \"issues\": [\n    \"磁盘 /media/qiu/文档 使用率：82%\"\n  ],\n  \"suggestions\": [],\n  \"details\": {\n    \"system\": {\n      \"system\": {\n        \"cpu\": \"11.3%\",\n        \"memory\": \"991.9/15827.6 MiB\",\n        \"disk\": {\n          \"total\": \"28G\",\n          \"used\": \"11G\",\n          \"available\": \"17G\",\n          \"usage\": \"38%\"\n        }\n      },\n      \"processes\": [\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"45.2\",\n          \"memory\": \"0.1\",\n          \"command\": \"python3\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"21.5\",\n          \"memory\": \"3.6\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"6.7\",\n          \"memory\": \"3.9\",\n          \"command\": \"/usr/share/trae-cn/trae-cn --type=zygote --crashpad-handler-pid=1017172\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"5.2\",\n          \"memory\": \"1.0\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"3.5\",\n          \"memory\": \"2.4\",\n          \"command\": \"/proc/self/exe --type=utility --utility-sub-type=basil.mojom.NativeExtensionService --lang=zh-CN --service-sandbox-type=none --vscode-crash-reporter-process-type=ai --crashpad-handler-pid=1126803 --enable-crash-reporter=e0752266-72ef-4c3a-9078-0450a543f20f,no_channel --user-data-dir=/home/qiu/.config/Trae --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,12658313835731303200,2330041555351229906,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708997556373682\"\n        }\n      ],\n      \"issues\": [\n        \"磁盘 /media/qiu/文档 使用率：82%\"\n      ],\n      \"suggestions\": []\n    }\n  }\n}\n\n{'error': '❌ Git 未安装或不在 PATH 中'}\n\n{'error': '请指定要执行的命令，用法: /bash --cmd \"command\"'}",
+        "timestamp": "2026-04-05T21:39:48.134101"
+      },
+      {
+        "role": "user",
+        "content": "分析系统状态并给出优化建议",
+        "timestamp": "2026-04-05T21:41:42.984858"
+      },
+      {
+        "role": "assistant",
+        "content": "{'error': '❌ Git 未安装或不在 PATH 中'}\n\n{'error': '请指定要执行的命令，用法: /bash --cmd \"command\"'}",
+        "timestamp": "2026-04-05T21:41:42.984862"
+      },
+      {
+        "role": "user",
+        "content": "Show me git status",
+        "timestamp": "2026-04-05T21:52:39.889217"
+      },
+      {
+        "role": "assistant",
+        "content": "Error: Command knowledge_base not found\n\nError: Command explain_concept not found",
+        "timestamp": "2026-04-05T21:52:39.889223"
+      },
+      {
+        "role": "user",
+        "content": "Show system performance report",
+        "timestamp": "2026-04-05T21:52:40.470726"
+      },
+      {
+        "role": "assistant",
+        "content": "{'error': '❌ Git 未安装或不在 PATH 中'}\n\n{'error': '请指定要执行的命令，用法: /bash --cmd \"command\"'}\n\n{\n  \"timestamp\": \"2026-04-05T21:52:40.184344\",\n  \"system_status\": \"warning\",\n  \"issues\": [\n    \"磁盘 /media/qiu/文档 使用率：82%\"\n  ],\n  \"suggestions\": [],\n  \"details\": {\n    \"system\": {\n      \"system\": {\n        \"cpu\": \"4.3%\",\n        \"memory\": \"957.0/15827.6 MiB\",\n        \"disk\": {\n          \"total\": \"28G\",\n          \"used\": \"11G\",\n          \"available\": \"17G\",\n          \"usage\": \"38%\"\n        }\n      },\n      \"processes\": [\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"18.5\",\n          \"memory\": \"4.5\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"8.1\",\n          \"memory\": \"0.1\",\n          \"command\": \"python3 /home/qiu/Git -project/claw-x/.openclaw/skills/clawx_assistant/clawx_integration.py\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"6.7\",\n          \"memory\": \"4.2\",\n          \"command\": \"/usr/share/trae-cn/trae-cn --type=zygote --crashpad-handler-pid=1017172\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"3.7\",\n          \"memory\": \"1.1\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"3.3\",\n          \"memory\": \"2.3\",\n          \"command\": \"/proc/self/exe --type=utility --utility-sub-type=basil.mojom.NativeExtensionService --lang=zh-CN --service-sandbox-type=none --vscode-crash-reporter-process-type=ai --crashpad-handler-pid=1126803 --enable-crash-reporter=e0752266-72ef-4c3a-9078-0450a543f20f,no_channel --user-data-dir=/home/qiu/.config/Trae --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,12658313835731303200,2330041555351229906,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708997556373682\"\n        }\n      ],\n      \"issues\": [\n        \"磁盘 /media/qiu/文档 使用率：82%\"\n      ],\n      \"suggestions\": []\n    }\n  }\n}\n\n{\n  \"error\": \"请提供 --file 或 --code 参数\",\n  \"usage\": \"\\n/code_review --file <path>           # 审查文件\\n/code_review --file <path> --quality # 仅质量检查\\n/code_review --file <path> --security # 仅安全检查\\n/code_review --file <path> --all     # 全部检查\\n\"\n}",
+        "timestamp": "2026-04-05T21:52:40.470729"
+      },
+      {
+        "role": "user",
+        "content": "Run debug enhanced diagnostics",
+        "timestamp": "2026-04-05T22:03:16.994098"
+      },
+      {
+        "role": "assistant",
+        "content": "{'error': '❌ Git 未安装或不在 PATH 中'}\n\n{'error': '请指定要执行的命令，用法: /bash --cmd \"command\"'}\n\nError: Command debug_enhanced not found after loading Week 13\n\nError: Command code_review not found after loading Week 13",
+        "timestamp": "2026-04-05T22:03:16.994102"
+      },
+      {
+        "role": "user",
+        "content": "Run debug enhanced diagnostics",
+        "timestamp": "2026-04-05T22:03:42.922516"
+      },
+      {
+        "role": "assistant",
+        "content": "{'error': '❌ Git 未安装或不在 PATH 中'}\n\n{'error': '请指定要执行的命令，用法: /bash --cmd \"command\"'}\n\nError: Command debug_enhanced not found in Aggregator after loading Week 13\n\nError: Command code_review not found in Aggregator after loading Week 13",
+        "timestamp": "2026-04-05T22:03:42.922520"
+      },
+      {
+        "role": "user",
+        "content": "Run debug enhanced diagnostics",
+        "timestamp": "2026-04-05T22:04:15.854759"
+      },
+      {
+        "role": "assistant",
+        "content": "{'error': '❌ Git 未安装或不在 PATH 中'}\n\n{'error': '请指定要执行的命令，用法: /bash --cmd \"command\"'}\n\n{\n  \"timestamp\": \"2026-04-05T22:04:15.552776\",\n  \"system_status\": \"warning\",\n  \"issues\": [\n    \"磁盘 /media/qiu/文档 使用率：82%\"\n  ],\n  \"suggestions\": [],\n  \"details\": {\n    \"system\": {\n      \"system\": {\n        \"cpu\": \"5.5%\",\n        \"memory\": \"354.2/15827.6 MiB\",\n        \"disk\": {\n          \"total\": \"28G\",\n          \"used\": \"11G\",\n          \"available\": \"17G\",\n          \"usage\": \"38%\"\n        }\n      },\n      \"processes\": [\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"17.6\",\n          \"memory\": \"4.1\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --crashpad-handler-pid=1126803\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"10.7\",\n          \"memory\": \"0.1\",\n          \"command\": \"python3 /home/qiu/Git -project/claw-x/.openclaw/skills/clawx_assistant/cli.py Run debug enhanced diagnostics\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"6.3\",\n          \"memory\": \"3.6\",\n          \"command\": \"/usr/share/trae-cn/trae-cn --type=zygote --crashpad-handler-pid=1017172\"\n        },\n        {\n          \"user\": \"nobody\",\n          \"cpu\": \"3.2\",\n          \"memory\": \"0.0\",\n          \"command\": \"[kworker/u48:2-events_power_efficient]\"\n        },\n        {\n          \"user\": \"qiu\",\n          \"cpu\": \"3.2\",\n          \"memory\": \"1.1\",\n          \"command\": \"/usr/share/trae/trae --type=zygote --no-zygote-sandbox --crashpad-handler-pid=1126803\"\n        }\n      ],\n      \"issues\": [\n        \"磁盘 /media/qiu/文档 使用率：82%\"\n      ],\n      \"suggestions\": []\n    }\n  }\n}\n\n{\n  \"error\": \"请提供 --file 或 --code 参数\",\n  \"usage\": \"\\n/code_review --file <path>           # 审查文件\\n/code_review --file <path> --quality # 仅质量检查\\n/code_review --file <path> --security # 仅安全检查\\n/code_review --file <path> --all     # 全部检查\\n\"\n}",
+        "timestamp": "2026-04-05T22:04:15.854765"
+      },
+      {
+        "role": "user",
+        "content": "Check git status",
+        "timestamp": "2026-04-05T22:13:32.580648"
+      },
+      {
+        "role": "assistant",
+        "content": "Error: Command system_monitor not found\n\n**ClawX Skill Performance Report**\nSkill Name                     | Avg(s)   | Success  | Count \n-----------------------------------------------------------------\ndebug_enhanced                 | 0.158    | 100.0%   | 9     \ngit_status_handler             | 0.000    | 100.0%   | 10    \ncode_review                    | 0.000    | 100.0%   | 4     \nbash_command_handler           | 0.000    | 100.0%   | 10    \ncode_analyzer                  | 0.000    | 100.0%   | 1     \nsystem_monitor                 | 0.000    | 100.0%   | 2     \nknowledge_base                 | 0.000    | 100.0%   | 1     \nexplain_concept                | 0.000    | 100.0%   | 1     ",
+        "timestamp": "2026-04-05T22:13:32.580652"
+      },
+      {
+        "role": "user",
+        "content": "Check git status",
+        "timestamp": "2026-04-05T22:13:32.697071"
+      },
+      {
+        "role": "assistant",
+        "content": "Error: Command system_monitor not found\n\n**ClawX Skill Performance Report**\nSkill Name                     | Avg(s)   | Success  | Count \n-----------------------------------------------------------------\ndebug_enhanced                 | 0.158    | 100.0%   | 9     \ngit_status_handler             | 0.000    | 100.0%   | 10    \nprofiler_report                | 0.000    | 100.0%   | 1     \ncode_review                    | 0.000    | 100.0%   | 4     \nbash_command_handler           | 0.000    | 100.0%   | 10    \ncode_analyzer                  | 0.000    | 100.0%   | 1     \nsystem_monitor                 | 0.000    | 100.0%   | 3     \nknowledge_base                 | 0.000    | 100.0%   | 1     \nexplain_concept                | 0.000    | 100.0%   | 1     ",
+        "timestamp": "2026-04-05T22:13:32.697074"
+      },
+      {
+        "role": "user",
+        "content": "Check git status",
+        "timestamp": "2026-04-05T22:35:57.996179"
+      },
+      {
+        "role": "assistant",
+        "content": "Error: Command system_monitor not found\n\n**ClawX Skill Performance Report**\nSkill Name                     | Avg(s)   | Success  | Count \n-----------------------------------------------------------------\ndebug_enhanced                 | 0.158    | 100.0%   | 9     \ngit_status_handler             | 0.000    | 100.0%   | 10    \nprofiler_report                | 0.000    | 100.0%   | 2     \ncode_review                    | 0.000    | 100.0%   | 4     \nsystem_monitor                 | 0.000    | 100.0%   | 4     \nbash_command_handler           | 0.000    | 100.0%   | 10    \ncode_analyzer                  | 0.000    | 100.0%   | 1     \nknowledge_base                 | 0.000    | 100.0%   | 1     \nexplain_concept                | 0.000    | 100.0%   | 1     ",
+        "timestamp": "2026-04-05T22:35:57.996204"
+      }
+    ],
+    "metadata": {
+      "start_time": 1775396016.9887736,
+      "last_activity": 1775399757.9962153,
+      "evolution_points": 30,
+      "tool_usage": {},
+      "command_usage": {}
+    }
+  }
+}

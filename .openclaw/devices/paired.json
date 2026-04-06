@@ -1,0 +1,147 @@
+{
+  "23aec4f7728a847f58c61d5ba0068c4bbd4f0eb8482da84b93d41d90608c2a5e": {
+    "deviceId": "23aec4f7728a847f58c61d5ba0068c4bbd4f0eb8482da84b93d41d90608c2a5e",
+    "publicKey": "qYFptHCGgDveel0rXeiw5SLnjSiVAvQ9poNI2FW5AMo",
+    "displayName": "ClawX",
+    "platform": "linux",
+    "clientId": "gateway-client",
+    "clientMode": "ui",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin"
+    ],
+    "approvedScopes": [
+      "operator.admin"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "pdycukZFGhsbr11ouOKCrh5Yv-fp1-RF2Ln8GMDK4Ts",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1775184407454
+      }
+    },
+    "createdAtMs": 1775184407454,
+    "approvedAtMs": 1775184407454
+  },
+  "fb373c47a5e01c568635783dc7b2a9a8e359c4bf2ef82f251c339b67250c3945": {
+    "deviceId": "fb373c47a5e01c568635783dc7b2a9a8e359c4bf2ef82f251c339b67250c3945",
+    "publicKey": "zSJXweDEtSjcLnvKWSOm_YmCI4_Ad4Ci6BAPHiDnzqI",
+    "platform": "Linux x86_64",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "R3AfXWvBHdP6zEliA_09iO6yT-4Zv9o5sesNq8k-mdc",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1775185242896
+      }
+    },
+    "createdAtMs": 1775185242895,
+    "approvedAtMs": 1775185242895
+  },
+  "d5768310f74271abece3a99a4ebe096760c6bda8137f1e1ab43696209d1ecf2f": {
+    "deviceId": "d5768310f74271abece3a99a4ebe096760c6bda8137f1e1ab43696209d1ecf2f",
+    "publicKey": "Ia7GmrS4pt4NPuM4J-aSc5ai1uMy4rvjkcJRL7B-Qik",
+    "platform": "Linux x86_64",
+    "clientId": "openclaw-control-ui",
+    "clientMode": "webchat",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "approvedScopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "rP0xfebAMx2pKGAQo29YYyLP3KEUzU9uqM-4Z37F2RM",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1775185244349,
+        "rotatedAtMs": 1775185254049
+      }
+    },
+    "createdAtMs": 1775185244349,
+    "approvedAtMs": 1775185254049
+  },
+  "1f3e927bec955ddb2fcb33f7d34ed18f377a566ed7620ecc9853170819350d3a": {
+    "deviceId": "1f3e927bec955ddb2fcb33f7d34ed18f377a566ed7620ecc9853170819350d3a",
+    "publicKey": "kp9U2DZf0Zb9z4N37-mPViyIDObJSLWhR5tK4c4o4lQ",
+    "displayName": "agent",
+    "platform": "linux",
+    "clientId": "gateway-client",
+    "clientMode": "backend",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.approvals"
+    ],
+    "approvedScopes": [
+      "operator.approvals"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "-DnPIavm0ReZBmgDNutPJnsOebBAUxpWg71LyVZNtX8",
+        "role": "operator",
+        "scopes": [
+          "operator.approvals"
+        ],
+        "createdAtMs": 1775205564521
+      }
+    },
+    "createdAtMs": 1775205564521,
+    "approvedAtMs": 1775205564521
+  }
+}

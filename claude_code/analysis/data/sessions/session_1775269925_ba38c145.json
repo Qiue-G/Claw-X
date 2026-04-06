@@ -1,0 +1,76 @@
+{
+  "id": "session_1775269925_ba38c145",
+  "user_id": {
+    "id": "concurrent_9",
+    "agent_type": "EnhancedSuXiao",
+    "created_at": "2026-04-04T10:32:05",
+    "messages": [],
+    "status": "active"
+  },
+  "agent_type": null,
+  "created_at": "2026-04-04T10:32:05.085130",
+  "updated_at": "2026-04-04T10:32:05.274754",
+  "start_time": 1775269925.0851338,
+  "metadata": {},
+  "messages": [
+    {
+      "role": "concurrent_7",
+      "content": {
+        "role": "user",
+        "content": "Message from thread 7",
+        "timestamp": 1775269925.0852194
+      },
+      "timestamp": "2026-04-04T10:32:05.085221",
+      "metadata": {}
+    },
+    {
+      "role": "concurrent_8",
+      "content": {
+        "role": "user",
+        "content": "Message from thread 8",
+        "timestamp": 1775269925.0852568
+      },
+      "timestamp": "2026-04-04T10:32:05.085258",
+      "metadata": {}
+    },
+    {
+      "role": "concurrent_4",
+      "content": {
+        "role": "user",
+        "content": "Message from thread 4",
+        "timestamp": 1775269925.1702497
+      },
+      "timestamp": "2026-04-04T10:32:05.170264",
+      "metadata": {}
+    },
+    {
+      "role": "concurrent_6",
+      "content": {
+        "role": "user",
+        "content": "Message from thread 6",
+        "timestamp": 1775269925.1962042
+      },
+      "timestamp": "2026-04-04T10:32:05.196216",
+      "metadata": {}
+    },
+    {
+      "role": "concurrent_9",
+      "content": {
+        "role": "user",
+        "content": "Message from thread 9",
+        "timestamp": 1775269925.2746992
+      },
+      "timestamp": "2026-04-04T10:32:05.274714",
+      "metadata": {}
+    }
+  ],
+  "context": {},
+  "memory_snapshot": {
+    "short_term": [],
+    "working": {},
+    "long_term": {}
+  },
+  "tools_used": [],
+  "evolution_snapshot": null,
+  "status": "active"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "session_1775269925_c701eec7",
+  "user_id": {
+    "id": "test_session_0055",
+    "agent_type": "EnhancedSuXiao",
+    "created_at": "2026-04-04T10:32:05",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Message 55"
+      }
+    ],
+    "status": "active"
+  },
+  "agent_type": null,
+  "created_at": "2026-04-04T10:32:05.078057",
+  "updated_at": "2026-04-04T10:32:05.078058",
+  "start_time": 1775269925.0780592,
+  "metadata": {},
+  "messages": [],
+  "context": {},
+  "memory_snapshot": {
+    "short_term": [],
+    "working": {},
+    "long_term": {}
+  },
+  "tools_used": [],
+  "evolution_snapshot": null,
+  "status": "active"
+}

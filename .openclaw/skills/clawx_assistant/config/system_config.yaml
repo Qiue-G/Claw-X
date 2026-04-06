@@ -1,0 +1,126 @@
+memory:
+  long_term:
+    preload: false
+  procedural:
+    preload: false
+  short_term:
+    max_items: 100
+    preload: false
+  working_memory:
+    preload: false
+system:
+  async:
+    enabled: true
+    max_workers: 4
+  lazy_load:
+    components:
+    - tool_framework
+    - memory_system
+    - command_system
+    enabled: true
+tools:
+  auto_register: true
+  enabled_tools:
+  - code_analyzer
+  - performance_profiler
+  - debug_assistant
+  - system_monitor
+  - design_generator
+  - ux_analyzer
+  - creative_brainstorm
+  - color_suggestor
+  - knowledge_base
+
+cache:
+  enabled: true
+  default_ttl: 15
+  max_entries: 1000
+  description: "Week 21 Day 4: 可配置缓存策略"
+  
+  commands:
+    # ✅ 首批建议缓存（读操作 + 幂等）
+    git_status_handler:
+      ttl: 10
+      enabled: true
+      reason: "Git 状态查询，短时间结果可接受复用"
+    
+    find_files_handler:
+      ttl: 30
+      enabled: true
+      reason: "文件查找，文件系统变化频率低"
+    
+    read_file:
+      ttl: 60
+      enabled: true
+      reason: "文件读取，幂等操作"
+    
+    usage_stats:
+      ttl: 30
+      enabled: true
+      reason: "使用统计，短时间内稳定"
+    
+    disk_usage:
+      ttl: 60
+      enabled: true
+      reason: "磁盘使用情况，变化缓慢"
+    
+    env_check:
+      ttl: 60
+      enabled: true
+      reason: "环境检查，短时间内不变"
+    
+    network_diag:
+      ttl: 15
+      enabled: true
+      reason: "网络诊断，状态相对稳定"
+
+    # ❌ 首批明确不缓存（会改状态 / 非幂等 / 危险操作）
+    bash_command_handler:
+      ttl: 0
+      enabled: false
+      reason: "执行任意 shell 命令，可能改变系统状态"
+    
+    quick_fix:
+      ttl: 0
+      enabled: false
+      reason: "自动修复操作，会修改代码/配置"
+    
+    update_config:
+      ttl: 0
+      enabled: false
+      reason: "更新配置，直接修改系统设置"
+    
+    git_add:
+      ttl: 0
+      enabled: false
+      reason: "Git add 操作，修改暂存区"
+    
+    git_commit:
+      ttl: 0
+      enabled: false
+      reason: "Git commit 操作，创建新提交"
+    
+    git_push:
+      ttl: 0
+      enabled: false
+      reason: "Git push 操作，推送到远程仓库"
+    
+    skill_suite:
+      ttl: 0
+      enabled: false
+      reason: "测试套件执行，每次应独立运行"
+    
+    skill_workflow:
+      ttl: 0
+      enabled: false
+      reason: "工作流测试，每次应独立运行"
+    
+    skill_benchmark:
+      ttl: 0
+      enabled: false
+      reason: "性能基准测试，每次应独立运行"
+    
+    skill_e2e:
+      ttl: 0
+      enabled: false
+      reason: "端到端测试，每次应独立运行"

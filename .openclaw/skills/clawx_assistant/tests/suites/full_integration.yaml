@@ -1,0 +1,22 @@
+name: "full_integration"
+description: "完整集成测试套件（覆盖核心功能）"
+tags: ["integration", "core"]
+timeout_ms: 300000
+
+tests:
+  # Week 5 基础命令
+  - "tests/skills/git_status.yaml"
+  - "tests/skills/find_files.yaml"
+  
+  # Week 6 MCP 命令
+  - "tests/skills/fs_read.yaml"
+  
+  # Week 12 技能
+  - "tests/skills/skillify.yaml"
+  
+  # Week 13 核心技能
+  - "tests/skills/debug_enhanced.yaml"
+  
+  # Week 14-16 高级技能
+  - "tests/skills/git_merge.yaml"
+  - "tests/skills/compose_example.yaml"

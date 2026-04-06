@@ -1,0 +1,80 @@
+# OS Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+日志.md
+logs/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# AppImage and binaries
+*.AppImage
+*.appimage
+clawx
+squashfs-root/
+
+# Backup files
+*.backup*
+*.bak
+.openclaw.backup*
+*.backup.*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Environment variables
+.env
+.env.local
+
+# Large data files
+*.lance
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+*.cache
+
+# OpenClaw state (optional - uncomment if you don't want to sync state)
+# .openclaw/data/
+# .openclaw/memory_lancedb_pro.lance
+
+# Local binaries and tools
+.local/
+.config/
+.bashrc
+
+# Git
+.git/

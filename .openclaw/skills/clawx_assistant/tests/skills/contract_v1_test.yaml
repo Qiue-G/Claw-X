@@ -1,0 +1,8 @@
+name: contract_v1_validation
+description: "Contract v1 协议自检（验证所有命令返回标准字段）"
+skill: git_add
+args: {}
+assert_:
+  contract_v1: true
+  success: true
+  fields_exist: ["success", "output", "error", "error_code", "data", "meta"]

@@ -1,0 +1,9 @@
+---
+name: "skillify_test"
+description: "测试 skillify 技能导出功能"
+skill: "skillify"
+args:
+  skill_name: "test_skill"
+assert:
+  fields_exist:
+    - "output|result"

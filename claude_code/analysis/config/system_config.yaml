@@ -1,0 +1,62 @@
+memory:
+  long_term:
+    preload: false
+  procedural:
+    preload: false
+  short_term:
+    max_items: 100
+    preload: false
+  working_memory:
+    preload: false
+system:
+  async:
+    enabled: true
+    max_workers: 4
+  lazy_load:
+    components:
+    - tool_framework
+    - memory_system
+    - command_system
+    enabled: true
+  error_recovery:
+    enabled: true
+    max_retries: 3
+    fallback_enabled: true
+    retry_delay_base: 1
+  planning_mode:
+    enabled: false
+    auto_detect: true
+    complex_task_keywords:
+      - '完整项目'
+      - '从头开始'
+      - '复杂系统'
+      - '多个功能'
+      - '完整实现'
+      - '端到端'
+tools:
+  auto_register: true
+  enabled_tools:
+  - code_analyzer
+  - performance_profiler
+  - debug_assistant
+  - system_monitor
+  - design_generator
+  - ux_analyzer
+  - creative_brainstorm
+  - color_suggestor
+  - knowledge_base
+
+
+mcp:
+  enabled: true
+  servers:
+    - name: "local"
+      url: "http://localhost:8080"
+      enabled: false  # 按需启用
+    - name: "remote"
+      url: "https://mcp.example.com"
+      enabled: false
+
+streaming:
+  enabled: true
+  chunk_size: 100  # 字符

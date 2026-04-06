@@ -1,0 +1,93 @@
+{
+  "baseline_version": "v1.0",
+  "generated_at": "2026-04-06T12:51:17.603607",
+  "environment": {
+    "python_version": "3.12.3",
+    "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.39",
+    "architecture": "x86_64"
+  },
+  "summary": {
+    "cold_start_ms": 13801,
+    "total_commands_tracked": 3,
+    "total_executions": 6,
+    "overall_success_rate": 66.67
+  },
+  "suite_metrics": {},
+  "cache_performance": {
+    "overall_hit_ratio": 50.0,
+    "total_requests": 6,
+    "total_hits": 3,
+    "total_misses": 3,
+    "commands_with_cache": 0
+  },
+  "top_slow_commands": [
+    {
+      "name": "find_files_handler",
+      "avg_ms": 1.5,
+      "min_ms": 0,
+      "max_ms": 3,
+      "executions": 2,
+      "successes": 2,
+      "failures": 0,
+      "success_rate": 100.0,
+      "cache_hits": 1,
+      "cache_misses": 1
+    },
+    {
+      "name": "git_status_handler",
+      "avg_ms": 0.5,
+      "min_ms": 0,
+      "max_ms": 1,
+      "executions": 2,
+      "successes": 0,
+      "failures": 2,
+      "success_rate": 0.0,
+      "cache_hits": 1,
+      "cache_misses": 1
+    },
+    {
+      "name": "usage_stats",
+      "avg_ms": 0.0,
+      "min_ms": 0,
+      "max_ms": 0,
+      "executions": 2,
+      "successes": 2,
+      "failures": 0,
+      "success_rate": 100.0,
+      "cache_hits": 1,
+      "cache_misses": 1
+    }
+  ],
+  "all_command_metrics": {
+    "git_status_handler": {
+      "executions": 2,
+      "total_duration_ms": 1,
+      "min_ms": 0,
+      "max_ms": 1,
+      "successes": 0,
+      "failures": 2,
+      "cache_hits": 1,
+      "cache_misses": 1
+    },
+    "find_files_handler": {
+      "executions": 2,
+      "total_duration_ms": 3,
+      "min_ms": 0,
+      "max_ms": 3,
+      "successes": 2,
+      "failures": 0,
+      "cache_hits": 1,
+      "cache_misses": 1
+    },
+    "usage_stats": {
+      "executions": 2,
+      "total_duration_ms": 0,
+      "min_ms": 0,
+      "max_ms": 0,
+      "successes": 2,
+      "failures": 0,
+      "cache_hits": 1,
+      "cache_misses": 1
+    }
+  }
+}

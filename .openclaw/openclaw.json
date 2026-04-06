@@ -1,0 +1,185 @@
+{
+  "session": {
+    "idleMinutes": 10080
+  },
+  "commands": {
+    "restart": true
+  },
+  "tools": {
+    "profile": "full",
+    "sessions": {
+      "visibility": "all"
+    },
+    "exec": {
+      "security": "full",
+      "ask": "off"
+    }
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "clawx-4d3c84c147a668d876e16457898be9cd"
+    },
+    "controlUi": {
+      "allowedOrigins": [
+        "file://"
+      ]
+    },
+    "mode": "local"
+  },
+  "browser": {
+    "enabled": true,
+    "defaultProfile": "openclaw"
+  },
+  "plugins": {
+    "load": {
+      "paths": [
+        "/home/qiu/Git -project/claw-x/.openclaw/plugins/memory-lancedb-pro"
+      ]
+    },
+    "slots": {
+      "memory": "memory-lancedb-pro"
+    },
+    "entries": {
+      "browser": {
+        "enabled": true
+      },
+      "openclaw-lark": {
+        "enabled": true
+      },
+      "openclaw-weixin": {
+        "enabled": true
+      },
+      "memory-lancedb": {
+        "enabled": false
+      },
+      "memory-lancedb-pro": {
+        "enabled": true,
+        "config": {
+          "dbPath": "${OPENCLAW_STATE_DIR}/memory_lancedb_pro.lance",
+          "embedding": {
+            "apiKey": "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",
+            "model": "stepfun/step-3.5-flash:free",
+            "baseUrl": "https://openrouter.ai/api/v1",
+            "dimensions": 1536
+          },
+          "autoRecall": true,
+          "autoCapture": true
+        }
+      }
+    },
+    "allow": [
+      "openclaw-weixin",
+      "memory-lancedb-pro",
+      "openclaw-lark",
+      "amazon-bedrock",
+      "anthropic",
+      "anthropic-vertex",
+      "browser",
+      "byteplus",
+      "chutes",
+      "cloudflare-ai-gateway",
+      "copilot-proxy",
+      "deepseek",
+      "device-pair",
+      "fal",
+      "github-copilot",
+      "google",
+      "huggingface",
+      "kilocode",
+      "kimi",
+      "litellm",
+      "microsoft-foundry",
+      "minimax",
+      "mistral",
+      "modelstudio",
+      "moonshot",
+      "nvidia",
+      "ollama",
+      "openai",
+      "opencode",
+      "opencode-go",
+      "openrouter",
+      "phone-control",
+      "qianfan",
+      "sglang",
+      "synthetic",
+      "talk-voice",
+      "together",
+      "venice",
+      "vercel-ai-gateway",
+      "vllm",
+      "volcengine",
+      "xai",
+      "xiaomi",
+      "zai"
+    ],
+    "enabled": true
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.1",
+    "lastTouchedAt": "2026-04-03T02:50:58.382Z"
+  },
+  "models": {
+    "providers": {
+      "custom-custom8a": {
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "stepfun/step-3.5-flash:free",
+            "name": "stepfun/step-3.5-flash:free"
+          }
+        ]
+      },
+      "custom-custombc": {
+        "baseUrl": "https://aicodelink.top/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gpt-5.4",
+            "name": "gpt-5.4"
+          }
+        ]
+      },
+      "custom-custom81": {
+        "baseUrl": "https://openrouter.ai/api/v1",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen/qwen3.6-plus:free",
+            "name": "qwen/qwen3.6-plus:free"
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "custom-custom8a/stepfun/step-3.5-flash:free",
+        "fallbacks": []
+      }
+    }
+  },
+  "channels": {
+    "openclaw-weixin": {
+      "accounts": {
+        "2b604cad264c-im-bot": {
+          "enabled": true
+        }
+      },
+      "defaultAccount": "2b604cad264c-im-bot",
+      "enabled": true
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "openclaw-weixin",
+        "accountId": "2b604cad264c-im-bot"
+      }
+    }
+  ]
+}

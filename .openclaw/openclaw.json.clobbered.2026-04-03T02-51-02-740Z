@@ -1,0 +1,45 @@
+{
+  "session": {
+    "idleMinutes": 10080
+  },
+  "commands": {
+    "restart": true
+  },
+  "tools": {
+    "profile": "full",
+    "sessions": {
+      "visibility": "all"
+    },
+    "exec": {
+      "security": "full",
+      "ask": "off"
+    }
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "clawx-4d3c84c147a668d876e16457898be9cd"
+    },
+    "controlUi": {
+      "allowedOrigins": [
+        "file://"
+      ]
+    },
+    "mode": "local"
+  },
+  "browser": {
+    "enabled": true,
+    "defaultProfile": "openclaw"
+  },
+  "plugins": {
+    "entries": {
+      "browser": {
+        "enabled": true
+      }
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.1",
+    "lastTouchedAt": "2026-04-03T02:50:58.382Z"
+  }
+}

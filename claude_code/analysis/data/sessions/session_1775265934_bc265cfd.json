@@ -1,0 +1,32 @@
+{
+  "id": "session_1775265934_bc265cfd",
+  "user_id": "test_user",
+  "agent_type": "SuXiao",
+  "created_at": "2026-04-04T09:25:34.041644",
+  "updated_at": "2026-04-04T09:25:34.155391",
+  "start_time": 1775265934.0416527,
+  "metadata": {},
+  "messages": [
+    {
+      "role": "user",
+      "content": "Test query",
+      "timestamp": "2026-04-04T09:25:34.041743",
+      "metadata": {}
+    },
+    {
+      "role": "assistant",
+      "content": "Test response",
+      "timestamp": "2026-04-04T09:25:34.155380",
+      "metadata": {}
+    }
+  ],
+  "context": {},
+  "memory_snapshot": {
+    "short_term": [],
+    "working": {},
+    "long_term": {}
+  },
+  "tools_used": [],
+  "evolution_snapshot": null,
+  "status": "active"
+}

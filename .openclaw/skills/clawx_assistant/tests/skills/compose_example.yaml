@@ -1,0 +1,9 @@
+---
+name: "compose_example_test"
+description: "测试技能组合功能"
+skill: "compose"
+args:
+  command: "list"
+assert:
+  fields_exist:
+    - "output|result"

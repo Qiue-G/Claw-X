@@ -1,0 +1,76 @@
+{
+  "providers": {
+    "custom-custom8a": {
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "stepfun/step-3.5-flash:free",
+          "name": "stepfun/step-3.5-flash:free",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 200000,
+          "maxTokens": 8192,
+          "api": "openai-completions"
+        }
+      ],
+      "apiKey": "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"
+    },
+    "custom-custombc": {
+      "baseUrl": "https://aicodelink.top/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "gpt-5.4",
+          "name": "gpt-5.4",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 200000,
+          "maxTokens": 8192,
+          "api": "openai-completions"
+        }
+      ],
+      "apiKey": "sk-iavJAlMhY2FYqsX0ZSMQxQ2VwgbwY8A0GfErROFnkgMHNrLR"
+    },
+    "custom-custom81": {
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "qwen/qwen3.6-plus:free",
+          "name": "qwen/qwen3.6-plus:free",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 200000,
+          "maxTokens": 8192,
+          "api": "openai-completions"
+        }
+      ],
+      "apiKey": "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"
+    }
+  }
+}

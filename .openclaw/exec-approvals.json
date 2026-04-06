@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "socket": {
+    "path": "/home/qiu/Git -project/claw-x/.openclaw/exec-approvals.sock",
+    "token": "ECLK96uwqrtISyWBqHzRBOkbdQG9GIG2"
+  },
+  "defaults": {},
+  "agents": {}
+}

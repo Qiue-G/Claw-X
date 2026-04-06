@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "profiles": {
+    "custom-custom8a:default": {
+      "type": "api_key",
+      "provider": "custom-custom8a",
+      "key": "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"
+    },
+    "custom-custombc:default": {
+      "type": "api_key",
+      "provider": "custom-custombc",
+      "key": "sk-iavJAlMhY2FYqsX0ZSMQxQ2VwgbwY8A0GfErROFnkgMHNrLR"
+    },
+    "custom-custom81:default": {
+      "type": "api_key",
+      "provider": "custom-custom81",
+      "key": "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"
+    }
+  },
+  "order": {
+    "custom-custom8a": [
+      "custom-custom8a:default"
+    ],
+    "custom-custombc": [
+      "custom-custombc:default"
+    ],
+    "custom-custom81": [
+      "custom-custom81:default"
+    ]
+  },
+  "lastGood": {
+    "custom-custom8a": "custom-custom8a:default",
+    "custom-custombc": "custom-custombc:default",
+    "custom-custom81": "custom-custom81:default"
+  },
+  "usageStats": {
+    "custom-custom9e:default": {
+      "errorCount": 0,
+      "lastUsed": 1775189288920
+    },
+    "custom-custom85:default": {
+      "errorCount": 0,
+      "lastUsed": 1775189760282
+    },
+    "custom-custom8a:default": {
+      "errorCount": 0,
+      "lastUsed": 1775446470415
+    },
+    "custom-custombc:default": {
+      "errorCount": 0,
+      "lastUsed": 1775290719384
+    },
+    "custom-custom81:default": {
+      "errorCount": 0,
+      "lastUsed": 1775283896281
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "session_1775270261_2b0aeee7",
+  "user_id": null,
+  "agent_type": "EnhancedSuXiao",
+  "created_at": "2026-04-04T10:37:41.853622",
+  "updated_at": "2026-04-04T10:37:41.853623",
+  "start_time": 1775270261.8536243,
+  "metadata": {},
+  "messages": [],
+  "context": {},
+  "memory_snapshot": {
+    "short_term": [],
+    "working": {},
+    "long_term": {}
+  },
+  "tools_used": [],
+  "evolution_snapshot": null,
+  "status": "active"
+}

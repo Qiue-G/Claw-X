@@ -1,0 +1,25 @@
+name: "deploy_pipeline"
+description: "部署工作流示例：合并代码 -> 分析磁盘 -> 环境检查"
+steps:
+  - skill: "git_merge"
+    args:
+      branch: "main"
+    assert:
+      success: true
+      output_contains: "合并成功"
+  
+  - skill: "disk_analyze"
+    args:
+      path: "."
+    assert:
+      success: true
+      output_contains: "磁盘使用"
+  
+  - skill: "env_check"
+    assert:
+      success: true
+      output_contains: "环境配置"
+
+variables:
+  branch: "main"
+  deploy_dir: "/var/www"

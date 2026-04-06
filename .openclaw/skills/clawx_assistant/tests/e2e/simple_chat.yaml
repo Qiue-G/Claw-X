@@ -1,0 +1,12 @@
+name: "simple_chat"
+description: "简单对话 E2E 测试"
+steps:
+  - user_input: "查看当前目录文件"
+    expected_intent: "technical"
+    expected_tools: ["find_files_handler"]
+    expected_contains: ["文件", "目录"]
+  
+  - user_input: "检查系统环境"
+    expected_intent: "technical"
+    expected_tools: ["env_check"]
+    expected_contains: ["PATH", "USER"]

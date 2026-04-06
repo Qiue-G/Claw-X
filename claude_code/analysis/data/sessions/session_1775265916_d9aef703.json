@@ -1,0 +1,25 @@
+{
+  "id": "session_1775265916_d9aef703",
+  "user_id": null,
+  "agent_type": null,
+  "created_at": "2026-04-04T09:25:16.212768",
+  "updated_at": "2026-04-04T09:25:16.474981",
+  "start_time": 1775265916.2127783,
+  "metadata": {},
+  "messages": [],
+  "context": {},
+  "memory_snapshot": {
+    "short_term": [],
+    "working": {},
+    "long_term": {}
+  },
+  "tools_used": [
+    "knowledge_base"
+  ],
+  "evolution_snapshot": null,
+  "status": "active",
+  "query": "学习机器学习的基础知识",
+  "result": "[知识库·初学者 Lv.1]\n📚 知识库检索:关于'general'的相关信息已整理完成",
+  "intent": "learning",
+  "evolution_level": 1
+}

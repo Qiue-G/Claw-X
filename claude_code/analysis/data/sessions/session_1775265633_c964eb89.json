@@ -1,0 +1,19 @@
+{
+  "id": "session_1775265633_c964eb89",
+  "user_id": null,
+  "agent_type": null,
+  "created_at": "2026-04-04T09:20:33.845936",
+  "updated_at": "2026-04-04T09:20:33.845942",
+  "start_time": 1775265633.8459435,
+  "metadata": {},
+  "messages": [],
+  "context": {},
+  "memory_snapshot": {
+    "short_term": [],
+    "working": {},
+    "long_term": {}
+  },
+  "tools_used": [],
+  "evolution_snapshot": null,
+  "status": "active"
+}

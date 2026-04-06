@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=ClawX
+Exec=bash -c 'cd "/home/qiu/Git -project/claw-x/squashfs-root" && HOME="/home/qiu/Git -project/claw-x" ./clawx --no-sandbox'
+Terminal=false
+Type=Application
+Icon=/home/qiu/Git -project/claw-x/icons/hicolor/512x512/apps/clawx.png
+StartupWMClass=clawx
+Comment=ClawX is a graphical AI assistant application that integrates with OpenClaw Gateway to provide intelligent automation and assistance across multiple messaging platforms.
+Categories=Utility;
+Keywords=ai;assistant;automation;chat;

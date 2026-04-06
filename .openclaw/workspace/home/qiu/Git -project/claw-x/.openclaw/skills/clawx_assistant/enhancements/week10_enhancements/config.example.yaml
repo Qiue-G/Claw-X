@@ -1,0 +1,33 @@
+# ClawX 配置文件示例
+# 复制到 .openclaw/config.yaml 或其他自定义位置并修改
+
+# 日志配置
+logging:
+  level: INFO          # DEBUG | INFO | WARNING | ERROR
+  format: json         # json | text
+  output: both         # console | file | both
+  file_path: /tmp/clawx-logs-${USER}/clawx.log
+
+# 功能开关
+features:
+  enable_mcp: true
+  enable_memory_enhancer: true
+  enable_audit: true
+  enable_observability: true
+
+# 审计配置
+audit:
+  enabled: true
+  log_sensitive_operations: true
+  retention_days: 90
+  storage_path: /tmp/clawx-audit-${USER}/audit
+
+# 性能阈值
+performance:
+  slow_command_threshold_ms: 5000
+  alert_on_slow_commands: false
+
+# 路由配置
+routing:
+  default_agent: main
+  confidence_threshold: 0.6

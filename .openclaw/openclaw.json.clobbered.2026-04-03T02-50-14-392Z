@@ -1,0 +1,8 @@
+{
+  "session": {
+    "idleMinutes": 10080
+  },
+  "commands": {
+    "restart": true
+  }
+}
