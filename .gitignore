@@ -78,3 +78,6 @@ temp/
 
 # Git
 .git/
+
+# Browser profiles
+.mozilla/
