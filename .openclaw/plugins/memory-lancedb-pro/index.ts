@@ -2780,6 +2780,8 @@ export function parsePluginConfig(value: unknown): PluginConfig {
       baseURL:
         typeof embedding.baseURL === "string"
           ? resolveEnvVars(embedding.baseURL)
+          : typeof (embedding as any).baseUrl === "string"
+            ? resolveEnvVars((embedding as any).baseUrl)
           : undefined,
       // Accept number, numeric string, or env-var string (e.g. "${EMBED_DIM}").
       // Also accept legacy top-level `dimensions` for convenience.

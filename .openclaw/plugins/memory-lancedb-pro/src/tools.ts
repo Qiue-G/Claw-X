@@ -4,7 +4,6 @@
  */
 
 import { Type } from "@sinclair/typebox";
-import { stringEnum } from "openclaw/plugin-sdk";
 import type { OpenClawPluginApi } from "openclaw/plugin-sdk";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -43,6 +42,10 @@ interface ToolContext {
   agentId?: string;
   workspaceDir?: string;
   mdMirror?: MdMirrorWriter | null;
+}
+
+function stringEnum(values: readonly [string, ...string[]] | readonly string[]) {
+  return Type.Union(values.map((value) => Type.Literal(value)));
 }
 
 function resolveAgentId(runtimeAgentId: unknown, fallback?: string): string | undefined {

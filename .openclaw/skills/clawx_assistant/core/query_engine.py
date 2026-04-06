@@ -8,8 +8,10 @@ import os
 import time
 import json
 import re
+from datetime import datetime
 from typing import Dict, List, Optional, Any, Union
 from .profiler import SkillProfiler
+
 
 class IntentClassifier:
     """Classifies user queries into distinct technical or creative intents."""
@@ -67,15 +69,15 @@ class ToolSelector:
 
 class ResultSynthesizer:
     """Synthesizes tool outputs into a cohesive final response."""
+    
     def synthesize(self, results: List[Dict], intent_analysis: Dict, evolution_level: int = 1) -> str:
-        # Base implementation, can be extended with LLM-based synthesis
+        """Legacy method: returns plain text (for backward compatibility)."""
         if not results:
             return "No tool output generated."
         
         final_output = []
         for r in results:
             if r.get('result'):
-                # Extract actual content if result is a dict with 'result' or 'output'
                 res = r['result']
                 if isinstance(res, dict):
                     content = res.get('result') or res.get('output') or str(res)
@@ -87,6 +89,7 @@ class ResultSynthesizer:
         
         return "\n\n".join(final_output)
 
+
 class QueryEngine:
     """The main L5 orchestrator."""
     def __init__(self, profiler: Optional[SkillProfiler] = None):
@@ -96,7 +99,18 @@ class QueryEngine:
         self.synthesizer = ResultSynthesizer()
 
     def process_query(self, query: str, session_id: str, context: List[Dict], aggregator: Any) -> str:
-        """The core execution loop for a query."""
+        """
+        The core execution loop for a query.
+        
+        Args:
+            query: User query string
+            session_id: Session identifier
+            context: Context dictionary
+            aggregator: CommandAggregator instance
+            
+        Returns:
+            str: Plain text response
+        """
         # 1. Analyze Intent
         intent_analysis = self.classifier.analyze(query)
         
@@ -110,7 +124,6 @@ class QueryEngine:
             exec_id = self.profiler.start_session(tname, session_id)
             
             try:
-                # In real scenario, we would map tool name to aggregator command
                 res = aggregator.execute(tname, query=query, context=context)
                 results.append(res)
                 self.profiler.end_session(exec_id, status='success', result_count=1)
@@ -118,7 +131,8 @@ class QueryEngine:
                 self.profiler.end_session(exec_id, status='error', error=str(e))
                 results.append({'errors': [str(e)]})
         
-        # 4. Synthesize Result
-        # Get level from session if available
+        # 4. Get evolution level
         level = aggregator.config.get('evolution_level', 1)
+        
+        # 5. Synthesize Result (plain text)
         return self.synthesizer.synthesize(results, intent_analysis, level)

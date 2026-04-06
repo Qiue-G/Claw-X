@@ -1,0 +1,2 @@
+{"id":"3edd7a22-e657-47ca-b435-c5ade2d320c7","text":"ClawX 与 OpenClaw 的集成方案：使用 memory-lancedb-pro 插件 + OpenRouter embedding API","category":"decision","scope":"agent:main","importance":0.95,"timestamp":1775465452813,"metadata":"{\"accessCount\":1,\"lastAccessedAt\":1775465465160}"}
+{"id":"f9a47feb-36f9-4bb6-a15c-b31ab0621d26","text":"验证：memory-lancedb-pro 应该已激活","category":"fact","scope":"agent:main","importance":0.9,"timestamp":1775465441311,"metadata":"{\"accessCount\":1,\"lastAccessedAt\":1775465465169}"}

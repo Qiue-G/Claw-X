@@ -4,6 +4,22 @@
 
 ---
 
+## [2.4.0] - 2026-04-06 (Week 22 CLI Contract v1 + 可观测性)
+
+### 新增功能
+
+- **OpenClaw 标准 CLI 入口**：引入 `cli_contract_v1.py`，完整实现从 stdin 读取 JSON 请求、输出标准 Contract v1 响应
+- **可观测性增强**：引入 JSONL 结构化日志记录（包含 trace_id, command, duration_ms, cache_hit 等信息）
+- **Metrics 导出**：支持 `get_metrics()` 快照导出执行统计、成功率和缓存命中率
+- **Config Injector 注入器**：支持从 `OPENCLAW_CONFIG` 环境变量或 stdin 读取配置，实现宿主配置（cache、permission 等）动态覆盖
+
+### 改进
+
+- **架构简化**：`clawx_integration.py` 瘦身为纯集成/装配层，核心逻辑彻底移入 `core/` 和 `cli_contract_v1.py`
+- 修复并梳理了所有的遗留文档与版本号不一致问题
+
+---
+
 ## [1.9.0] - 2026-04-06 (Week 21 平台化完成)
 
 ### 新增功能

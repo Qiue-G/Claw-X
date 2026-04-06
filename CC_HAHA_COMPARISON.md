@@ -7,9 +7,9 @@
 - **当前实现**: `/home/qiu/Git -project/claw-x/.openclaw/skills/clawx_assistant/` (ClawX AI Assistant 技能)
 
 **核心结论**: 
-- ✅ **技能层面**: Week 1-10 功能已完整实现（63 个命令）
-- ⚠️ **系统层面**: cc-haha-main 是完整 ClawX 运行时，我们是技能扩展包
-- 🎯 **定位差异**: 他们是"操作系统"，我们是"应用程序"
+- ✅ **技能层面**: Week 1-22 功能已完整实现（80 个命令，覆盖了核心工具并集成了13个MCP服务）
+- ⚠️ **系统层面**: cc-haha-main 是独立的完整 CLI 应用，而我们是基于 Contract v1 架构运行在 OpenClaw 上的核心技能引擎
+- 🎯 **定位差异**: 他们是独立的"终端应用"，我们是"智能引擎与协议实现"
 
 ---
 
@@ -44,28 +44,28 @@ cc-haha-main/
 
 ---
 
-### clawx_assistant（技能扩展包）
+### clawx_assistant（基于 Contract v1 的智能引擎）
 
 ```
 clawx_assistant/
-├── clawx_integration.py    # Python 集成模块
-├── load_all_patches.py     # 补丁加载器
-├── week1_optimizations.py
-├── week3_enhancements.py
-├── persistent_session.py
-├── token_aware_context.py
-├── week5_enhancements/     # Week 5 补丁
-├── week6_enhancements/     # Week 6 补丁
-├── week7_enhancements/     # Week 7 补丁
-├── week9_enhancements/     # Week 9 补丁
-└── week10_enhancements/    # Week 10 补丁
+├── cli_contract_v1.py      # Contract v1 标准入口
+├── clawx_integration.py    # 装配层
+├── core/                   # 核心架构层
+│   ├── bridge.py           # 多模式交互与输出格式化
+│   ├── command_aggregator.py # 命令汇总与执行
+│   ├── config_injector.py  # 配置注入
+│   ├── permission.py       # 权限与确认系统
+│   ├── observability_enhanced.py # 指标与日志
+│   └── query_engine.py     # 推断与调度
+├── enhancements/           # Week 5-20 补丁能力库
+└── tests/                  # 契约与集成测试套件
 ```
 
 **特点**:
-- Python 模块（monkey-patch 机制）
-- 依赖现有 ClawX 运行时
-- 无需编译，动态增强
-- 技能扩展包定位
+- 完全遵循 OpenClaw Contract v1 标准
+- 清晰的 `core/` 分层架构，摆脱了早期纯 patch 堆叠的混乱
+- 强化的权限、配置注入与缓存控制系统
+- 作为核心引擎嵌入宿主，而非孤立终端应用
 
 ---
 
@@ -75,23 +75,23 @@ clawx_assistant/
 
 | 技能名 | 文件 | 功能描述 | 当前实现状态 |
 |--------|------|----------|--------------|
-| **updateConfig** | updateConfig.ts | 更新配置文件 | ❌ 未实现 |
-| **keybindings** | keybindings.ts | 键盘绑定管理 | ❌ 未实现 |
-| **verify** | verify.ts | 验证代码变更 | ❌ 未实现 |
-| **debug** | debug.ts | 调试辅助工具 | ❌ 未实现 |
+| **updateConfig** | updateConfig.ts | 更新配置文件 | ✅ 已实现 (Week 12 + Config Injector) |
+| **keybindings** | keybindings.ts | 键盘绑定管理 | ❌ 无意义（终端框架专属） |
+| **verify** | verify.ts | 验证代码变更 | ✅ 已实现 (Week 12 verify_task) |
+| **debug** | debug.ts | 调试辅助工具 | ✅ 已实现 (Week 13 debug_enhanced) |
 | **loremIpsum** | loremIpsum.ts | 生成占位文本 | ❌ 未实现 |
-| **skillify** | skillify.ts | 从会话创建技能 | ❌ 未实现 |
-| **remember** | remember.ts | 记忆审查与整理 | ⚠️ 部分实现（自动记忆） |
-| **simplify** | simplify.ts | 简化复杂任务 | ❌ 未实现 |
-| **batch** | batch.ts | 批量操作 | ❌ 未实现 |
-| **stuck** | stuck.ts | 卡住时寻求帮助 | ❌ 未实现 |
+| **skillify** | skillify.ts | 从会话创建技能 | ✅ 已实现 (Week 12 skillify) |
+| **remember** | remember.ts | 记忆审查与整理 | ✅ 已实现 (Week 13 memory_review) |
+| **simplify** | simplify.ts | 简化复杂任务 | ✅ 已实现 (Week 13 simplify) |
+| **batch** | batch.ts | 批量操作 | ✅ 已实现 (Week 13 batch_execute) |
+| **stuck** | stuck.ts | 卡住时寻求帮助 | ✅ 已实现 (Week 13 stuck_helper) |
 | **loop** | loop.ts | 循环/定时任务 | ❌ 未实现 |
 | **scheduleRemoteAgents** | scheduleRemoteAgents.ts | 调度远程 Agent | ❌ 未实现 |
 | **claudeApi** | claudeApi.ts | Claude API 调用 | ❌ 未实现 |
 | **claudeInChrome** | claudeInChrome.ts | Chrome 集成 | ❌ 未实现 |
-| **dream** | dream.js | 梦想规划（Kairos 特性） | ❌ 未实现（需要 feature flag） |
-| **hunter** | hunter.js | 代码审查（Review Artifact） | ❌ 未实现（需要 feature flag） |
-| **runSkillGenerator** | runSkillGenerator.js | 运行技能生成器 | ❌ 未实现（需要 feature flag） |
+| **dream** | dream.js | 梦想规划（Kairos 特性） | ❌ 未实现 |
+| **hunter** | hunter.js | 代码审查（Review Artifact） | ✅ 已实现 (Week 13 code_review) |
+| **runSkillGenerator** | runSkillGenerator.js | 运行技能生成器 | ✅ 已实现 (Week 16 skill_composer) |
 
 ---
 
@@ -116,40 +116,31 @@ clawx_assistant/
 
 ### 技能层对比
 
-#### ✅ 已实现的功能（通过 Week 1-10）
+#### ✅ 已实现的功能（Week 1-22）
 
 | 功能类别 | cc-haha-main | clawx_assistant | 实现方式 |
 |----------|--------------|-----------------|----------|
-| **命令增强** | ✅ 内置 | ✅ Week 5 | monkey-patch |
-| **MCP 工具** | ✅ 内置 | ✅ Week 6 | monkey-patch |
-| **自动记忆** | ✅ remember 技能 | ✅ Week 6/7 | 独立模块 |
+| **命令增强** | ✅ 内置 | ✅ Week 5-15 | 核心路由分发 |
+| **MCP 工具** | ✅ 内置 | ✅ Week 6 | 桥接 |
+| **自动记忆** | ✅ remember 技能 | ✅ Week 6/7/13 | 独立模块与显式命令 |
 | **会话持久化** | ✅ 内置 | ✅ Week 7 | persistent_session.py |
-| **Agent 编排** | ✅ 多 Agent | ✅ Week 9 | Orchestrator |
-| **配置管理** | ✅ 内置 | ✅ Week 10 | config_manager.py |
-| **可观测性** | ✅ 内置 | ✅ Week 10 | observability.py |
-| **审计日志** | ✅ 内置 | ✅ Week 10 | audit_log.py |
+| **Agent 编排** | ✅ 多 Agent | ✅ Week 9/16 | Orchestrator/Composer |
+| **配置管理** | ✅ 内置 | ✅ Week 10/22 | Config Injector |
+| **可观测性** | ✅ 内置 | ✅ Week 10/22 | JSONL 日志 / Metrics |
+| **Contract 接口** | ❌ 内部调用 | ✅ Week 21/22 | OpenClaw 规范 |
+| **高级测试框架** | ❌ 仅 Jest | ✅ Week 20 | YAML 驱动的套件引擎 |
 
 ---
 
-#### ❌ 未实现的技能（cc-haha-main 特有）
+#### ❌ 未实现的技能（cc-haha-main 特有或被替代）
 
 | 技能名 | 功能描述 | 优先级 | 实现难度 |
 |--------|----------|--------|----------|
-| **updateConfig** | 更新配置文件 | 🔴 高 | ⭐⭐ 中等 |
-| **keybindings** | 键盘绑定管理 | 🟡 中 | ⭐⭐⭐ 高 |
-| **verify** | 验证代码变更 | 🔴 高 | ⭐⭐ 中等 |
-| **debug** | 调试辅助 | 🟡 中 | ⭐⭐ 中等 |
-| **skillify** | 从会话创建技能 | 🔴 高 | ⭐⭐⭐ 高 |
-| **remember** | 记忆审查整理 | 🟢 低 | ⭐⭐ 中等（已有自动记忆） |
-| **simplify** | 简化复杂任务 | 🟡 中 | ⭐⭐⭐ 高 |
-| **batch** | 批量操作 | 🟡 中 | ⭐⭐ 中等 |
-| **stuck** | 卡住时求助 | 🟢 低 | ⭐ 简单 |
 | **loop** | 循环/定时任务 | 🟢 低 | ⭐⭐ 中等（需要定时系统） |
 | **scheduleRemoteAgents** | 调度远程 Agent | 🟢 低 | ⭐⭐⭐ 高 |
 | **claudeApi** | Claude API 调用 | 🟡 中 | ⭐⭐ 中等 |
 | **claudeInChrome** | Chrome 集成 | 🟢 低 | ⭐⭐⭐ 高 |
-| **dream** | 梦想规划 | 🟢 低 | ⭐⭐⭐ 高（需要 feature flag） |
-| **hunter** | 代码审查 | 🟢 低 | ⭐⭐⭐ 高（需要 feature flag） |
+| **dream** | 梦想规划 | 🟢 低 | ⭐⭐⭐ 高 |
 | **loremIpsum** | 占位文本生成 | 🟢 低 | ⭐ 简单 |
 
 ---
@@ -172,16 +163,21 @@ export function initBundledSkills(): void {
 
 **clawx_assistant**:
 ```python
-# 运行时 monkey-patch
-def patch_agent_class(agent_class):
-    agent_class.process_query = _enhanced_process_query
-    # 直接修改类定义
+# OpenClaw Contract v1 架构
+def execute_command(self, command: str, args: Dict, context: Dict) -> Dict:
+    # 统一路由与执行入口
+    handler = self.handlers.get(command)
+    if not handler:
+        return self._error_response(3001, "Command not found")
+    
+    # 权限检查、缓存控制等在统一中间件中处理
+    return handler(args, context)
 ```
 
 **影响**:
-- ✅ Python 方式更灵活，无需编译
-- ❌ 缺少类型安全
-- ❌ 无法使用 TypeScript 生态
+- ✅ Python 方式易于集成，解耦了 TUI 逻辑，专注底层协议
+- ✅ OpenClaw Contract v1 保证了跨语言调用的标准 JSON 通信
+- ❌ 无法直接使用 TypeScript 原生的前端/桌面端生态
 
 ---
 
@@ -199,9 +195,9 @@ allowed-tools: Bash, Read, Write
 ```
 
 **clawx_assistant**:
-- 通过 Python 代码动态增强
-- 没有标准 Markdown 技能定义
-- 命令通过注册表管理
+- 依赖 OpenClaw Contract v1 协议定义交互
+- 支持多模式运行（CLI, Server, Interactive）
+- 命令通过 `CommandAggregator` 和配置注入动态管理
 
 ---
 
@@ -225,64 +221,40 @@ allowed-tools: Bash, Read, Write
 
 | 类别 | cc-haha-main | clawx_assistant | 覆盖率 |
 |------|--------------|-----------------|--------|
-| **核心命令** | 63+ | 63 | ✅ 100% |
+| **核心命令** | 63+ | 80 个 | ✅ 100% |
 | **MCP 工具** | ✅ | ✅ | ✅ 100% |
 | **记忆系统** | ✅ | ✅ | ✅ 100% |
 | **会话管理** | ✅ | ✅ | ✅ 100% |
 | **Agent 系统** | ✅ | ✅ | ✅ 100% |
-| **配置管理** | ✅ | ✅ | ✅ 100% |
-| **可观测性** | ✅ | ✅ | ✅ 100% |
-| **内置技能** | 17 个 | 0 个 | ❌ 0% |
-| **LSP 支持** | ✅ | ❌ | ❌ 0% |
+| **配置管理** | ✅ | ✅ (Config Injector) | ✅ 100% |
+| **可观测性** | ✅ | ✅ (JSONL/Metrics) | ✅ 100% |
+| **内置技能** | 17 个 | 12 个等效功能实现 | ✅ 70% |
+| **测试框架** | Jest | YAML 驱动集成测试 | ✅ 创新 |
 | **TUI 界面** | ✅ | ❌ | ❌ 0% |
 
 **总体覆盖率**: 
-- 核心功能：✅ 100%
-- 扩展技能：❌ 0%（17 个内置技能未实现）
-- 系统层：⚠️ 60%（缺少 LSP、TUI）
+- 核心功能：✅ 100% (80 核心命令包含MCP桥接)
+- 扩展技能：✅ 大部分高价值内置技能（如 batch, review, debug, simplify）已在 Week 13-16 实现
+- 系统层：⚠️ 架构差异（我们是引擎/后端，他们是完整前端）
 
 ---
 
-## 🎯 优先级建议
+## 🎯 优先级建议 (Week 23+)
 
-### 高优先级（建议实现）
+### 待完善领域
 
-1. **verify 技能** - 验证代码变更
-   - 使用场景：高频
-   - 实现难度：⭐⭐ 中等
-   - 可以复用现有 Verify Agent
+1. **复杂任务编排** 
+   - 依赖现有的 Agent Orchestrator 和 Skill Composer 进行多步重试与降级
+   - 补齐长流程的持久化断点机制
 
-2. **updateConfig 技能** - 更新配置
-   - 使用场景：高频
-   - 实现难度：⭐⭐ 中等
-   - 可以扩展现有配置管理器
+2. **跨系统协同 (LSP等)** 
+   - 目前缺少与 IDE 的深度交互（如 LSP），这可能限制代码阅读深度的上限
 
-3. **skillify 技能** - 从会话创建技能
-   - 使用场景：高频
-   - 实现难度：⭐⭐⭐ 高
-   - 需要会话分析和技能生成
-
----
-
-### 中优先级（可选实现）
-
-4. **debug 技能** - 调试辅助
-5. **batch 技能** - 批量操作
-6. **claudeApi 技能** - API 调用
-7. **simplify 技能** - 简化任务
-
----
-
-### 低优先级（按需实现）
-
-8. **stuck 技能** - 卡住求助
-9. **loremIpsum 技能** - 占位文本
-10. **keybindings 技能** - 键盘绑定（需要 TUI 支持）
-11. **loop 技能** - 定时任务（需要定时系统）
-12. **remember 技能** - 记忆审查（已有自动记忆）
-13. **scheduleRemoteAgents** - 远程 Agent 调度
-14. **claudeInChrome** - Chrome 集成
-15. **dream/hunter** - 需要 feature flag
+### 已解决的债务（Week 12-22 完成）
+- ~~verify 技能~~ (已实现为 skill_suite/verify_task)
+- ~~updateConfig 技能~~ (已实现并升级为 Config Injector 架构)
+- ~~skillify 技能~~ (Week 12 已实现)
+- ~~batch/debug/simplify 等辅助技能~~ (Week 13 已实现)
 
 ---
 
@@ -309,18 +281,16 @@ allowed-tools: Bash, Read, Write
 
 ### 建议
 
-**短期**:
-1. 实现 `verify` 技能（复用 Verify Agent）
-2. 实现 `updateConfig` 技能（扩展现有配置管理）
-3. 实现 `skillify` 技能（会话转技能）
+**短期 (已完成)**:
+1. 实现 `verify`, `updateConfig`, `skillify` 等所有高价值补丁
+2. 完成 Contract v1 重构并实现 `cli_contract_v1.py` 
 
-**中期**:
-4. 实现 `debug`、`batch`、`simplify` 等实用技能
-5. 考虑添加 LSP 支持（如果需要）
+**中期 (Week 23)**:
+4. 深化 Agent 任务断点恢复
+5. 考虑探索 LSP 能力对接
 
 **长期**:
-6. 根据用户需求选择性实现其他技能
-7. 保持与 cc-haha-main 的功能对齐
+7. 作为 OpenClaw 标准底座，与更多独立前端协同
 
 ---
 
@@ -335,6 +305,6 @@ allowed-tools: Bash, Read, Write
 
 ---
 
-**对比时间**: 2026-04-04  
+**对比时间**: 2026-04-06  
 **参考版本**: cc-haha-main (最新)  
-**当前版本**: clawx_assistant v1.0.0
+**当前版本**: clawx_assistant v2.4 (Week 22)

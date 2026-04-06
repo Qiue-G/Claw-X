@@ -217,6 +217,9 @@ class ClawXAssistant:
             query: 用户查询
             session_id: 会话 ID
             context: 可选的上下文字典（如 {'confirmed': True}）
+        
+        Returns:
+            str: Plain text response
         """
         # Get optimized context (L4)
         base_context = self.context_manager.get_optimized_context(session_id, query)
@@ -226,12 +229,18 @@ class ClawXAssistant:
             base_context.update(context)
         
         # Process query through Query Engine (L5)
-        response = self.query_engine.process_query(query, session_id, base_context, self.command_system)
+        response = self.query_engine.process_query(
+            query, 
+            session_id, 
+            base_context, 
+            self.command_system
+        )
         
         # Update session history (L4)
         session = self.context_manager.get_session(session_id)
         session.add_message("user", query)
         session.add_message("assistant", response)
+        
         self.context_manager.save_sessions()
         
         return response

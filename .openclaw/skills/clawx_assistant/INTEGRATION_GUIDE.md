@@ -1,165 +1,134 @@
-# ClawX Week 1-12 统一集成到 OpenClaw 指南
+# ClawX 集成指南 (Contract v1)
 
-**目标**: 将所有 Week 1-12 增强功能一次性集成到 OpenClaw 的 `clawx_assistant` 技能包中。
+**版本**: v2.4 (Week 22)
+**更新日期**: 2026-04-06
 
-**版本**: 1.1.0 (Week 12 完成)  
-**更新日期**: 2026-04-05
-
----
-
-## 前置条件
-
-- ✅ Week 1-12 已在开发目录 `/home/qiu/Git -project/claw-x` 完成
-- ✅ 所有补丁测试通过（`test_week5/6/7/9/10_basic.py`, `smoke_test.py`）
-- ✅ 目标 OpenClaw 技能目录：`~/.openclaw/skills/clawx_assistant/`
+本指南说明如何将 ClawX Assistant (v2.4) 作为符合 **OpenClaw Contract v1** 标准的技能集成到宿主系统中。
 
 ---
 
-## 集成内容清单
+## 1. 核心集成入口
 
-| Week | 模块 | 文件 | 状态 |
-|------|------|------|------|
-| Week 5 | 安全增强 + 工具扩展 | `week5_enhancements/` | ✅ |
-| Week 6 | MCP + 自动记忆 | `week6_enhancements/` | ✅ |
-| Week 7 | 生产就绪（MCP 内置 + 并发锁） | `week7_enhancements/` | ✅ |
-| Week 9 | 专业 Agent 系统 | `week9_enhancements/` | ✅ |
-| Week 10 | 配置化、可观测性、审计 | `week10_enhancements/` | ✅ |
-| Week 12 | 核心技能（skillify/verify/updateConfig） | `week12_skills/` | ✅ |
-
----
-
-## 集成步骤
-
-### 1. 备份现有技能（如已存在）
+ClawX 已经全面升级为标准化的 CLI JSON 协议，所有的集成调用都应该通过唯一入口文件：
 
 ```bash
-# 查看当前技能目录
-ls -la ~/.openclaw/skills/clawx_assistant/
-
-# 备份
-mv ~/.openclaw/skills/clawx_assistant ~/.openclaw/skills/clawx_assistant.backup.$(date +%Y%m%d_%H%M%S)
+.openclaw/skills/clawx_assistant/cli_contract_v1.py
 ```
 
-### 2. 创建统一 `clawx_assistant` 技能结构
+> **注意**: 旧的 `cli.py` 仍保留用于兼容和直接的人类交互测试，但系统级集成必须使用 `cli_contract_v1.py`。
 
-```bash
-mkdir -p ~/.openclaw/skills/clawx_assistant
-cd ~/.openclaw/skills/clawx_assistant
+---
 
-# 复制所有 Week 5-10 模块
-cp -r /home/qiu/Git -project/claw-x/week5_enhancements .
-cp -r /home/qiu/Git -project/claw-x/week6_enhancements .
-cp -r /home/qiu/Git -project/claw-x/week7_enhancements .
-cp -r /home/qiu/Git -project/claw-x/week9_enhancements .
-cp -r /home/qiu/Git -project/claw-x/week10_enhancements .
+## 2. 交互协议 (Contract v1)
 
-# 复制主集成文件
-cp /home/qiu/Git -project/claw-x/claude_code/analysis/clawx_integration.py .
+### 2.1 请求格式 (Request)
+
+宿主必须通过 **标准输入 (stdin)** 向 ClawX 传递 JSON 格式的请求。
+
+**结构**:
+```json
+{
+  "command": "命令名称",
+  "args": {
+    "参数名": "参数值"
+  },
+  "context": {
+    "trace_id": "可选的追踪ID",
+    "confirmed": false
+  }
+}
 ```
 
-### 3. 更新 OpenClaw 配置
-
+**示例**:
 ```bash
-# 编辑 gateway config (如果有)
-# 通常不需要额外配置，技能会自动发现
-
-# 测试加载
-openclaw skills list
+echo '{"command":"git_status_handler","args":{},"context":{"trace_id":"req-001"}}' | python3 .openclaw/skills/clawx_assistant/cli_contract_v1.py
 ```
 
-### 4. 重启 OpenClaw 服务
+### 2.2 响应格式 (Response)
 
-```bash
-# 重启 gateway
-openclaw gateway restart
+ClawX 会向 **标准输出 (stdout)** 打印单行或多行 JSON，宿主只需解析最后输出的完整 JSON 对象。
 
-# 或重启整个服务
-systemctl restart openclaw  # 如果安装了 systemd
+**结构**:
+```json
+{
+  "success": true,
+  "output": "执行成功时的文本输出",
+  "error": null,
+  "error_code": null,
+  "data": {
+    "raw": "原始返回对象"
+  },
+  "meta": {
+    "trace_id": "req-001",
+    "duration_ms": 45,
+    "cached": false,
+    "command": "git_status_handler",
+    "category": "READ_ONLY",
+    "risk": "READ_ONLY",
+    "cache_hit": false
+  }
+}
 ```
 
-### 5. 验证集成
+### 2.3 退出码 (Exit Codes)
+
+- `0`: 成功 (`success: true`)
+- `1`: 一般错误
+- `2`: 参数非法 (`error_code: 1001`)
+- `3`: 需要危险命令确认 (`error_code: 2003`)
+- `4`: 命令不存在 (`error_code: 3001`)
+- `5`: 执行超时 (`error_code: 4002`)
+
+---
+
+## 3. 配置注入 (Config Injector)
+
+Week 22 引入了 `OpenClawConfigInjector`，允许宿主动态覆盖 ClawX 的内部配置。
+
+### 3.1 环境变量注入 (最高优先级)
+
+宿主可以通过设置环境变量 `OPENCLAW_CONFIG` 传递 JSON 配置：
 
 ```bash
-# 进入聊天界面测试
-# 命令验证：
-# /system_status - 应显示 63 命令
-# 复杂任务路由测试："从头实现一个 Flask 应用" 应触发 plan+explore+verify pipeline
-# 审计日志：~/.config/clawx/audit/ 应有新文件
+export OPENCLAW_CONFIG='{
+  "cache": {
+    "enabled": true,
+    "default_ttl_seconds": 60
+  },
+  "permission": {
+    "auto_confirm": ["git_push"]
+  }
+}'
+
+echo '{"command":"git_status_handler","args":{}}' | python3 .openclaw/skills/clawx_assistant/cli_contract_v1.py
+```
+
+### 3.2 独立子配置环境变量
+- `CLAWX_CACHE_CONFIG`: 专门覆盖缓存设置
+- `CLAWX_PERMISSION_CONFIG`: 专门覆盖权限设置
+
+---
+
+## 4. 危险命令确认机制
+
+对于被分类为 `DANGEROUS` 的命令（如 `bash`, `quick_fix`），默认情况下如果宿主没有明确确认，将返回 `success: false` 和 `error_code: 2003`。
+
+**如何自动确认**:
+在请求的 `context` 中传入 `"confirmed": true`：
+
+```json
+{
+  "command": "bash_command_handler",
+  "args": {"cmd": "rm -rf /tmp/cache"},
+  "context": {
+    "confirmed": true
+  }
+}
 ```
 
 ---
 
-## 配置说明
+## 5. 调试与排错
 
-### 配置文件位置
-```yaml
-~/.openclaw/config.yaml  # 可选，自定义配置
-```
-
-示例：
-```yaml
-logging:
-  level: INFO
-  format: json
-  output: both
-
-audit:
-  enabled: true
-  retention_days: 90
-
-features:
-  enable_mcp: true
-  enable_memory_enhancer: true
-  enable_audit: true
-```
-
-### 环境变量覆盖
-```bash
-export CONFIG_LOGGING__LEVEL=DEBUG
-export CONFIG_AUDIT__RETENTION_DAYS=180
-```
-
----
-
-## 故障排除
-
-| 问题 | 检查 | 解决 |
-|------|------|------|
-| 技能未加载 | `openclaw skills list` | 检查目录名是否为 `clawx_assistant` |
-| 命令数不足 | 查看日志是否有补丁加载错误 | 确保 Week 5-7 补丁应用顺序正确 |
-| MCP 未激活 | 检查 `AutoMemory` 存储路径 | 确认有写权限（默认 `/tmp/clawx-memory-<agent>`） |
-| 审计日志无文件 | `~/.config/clawx/audit/` 是否存在 | 手动创建目录并设置权限 |
-
----
-
-## 回滚方法
-
-如果集成后出现问题：
-
-```bash
-# 1. 停用技能
-openclaw gateway stop
-
-# 2. 恢复备份
-rm -rf ~/.openclaw/skills/clawx_assistant
-mv ~/.openclaw/skills/clawx_assistant.backup.<timestamp> ~/.openclaw/skills/clawx_assistant
-
-# 3. 重启
-openclaw gateway start
-```
-
----
-
-## 版本信息
-
-- **集成版本**: Week 1-10 Consolidated
-- **命令总数**: 63
-- **MCP 内置工具**: 13
-- **专业 Agent**: Explore/Plan/Verify
-- **可观测性**: JSON 日志 + Metrics + Tracing
-- **审计**: 敏感操作记录 + 90天保留
-
----
-
-**最后更新**: 2026-04-04  
-**维护者**: ClawX 开发团队
+- **查看完整日志**: 所有的请求、执行详情和缓存命中情况都会写入 `.openclaw/skills/clawx_assistant/logs/` 或系统的临时日志目录 `/tmp/clawx_logs/`（格式为 JSONL）。
+- **指标导出**: 可以使用 `core.observability_enhanced.get_metrics()` 获取命令耗时和错误率快照。

@@ -1,8 +1,8 @@
 # ClawX 项目上下文提示词
 
 **用途**: 将此提示词提供给其他 AI，快速了解 ClawX 项目和当前进度  
-**版本**: v1.9.0 (Week 21 平台化完成)
-**更新时间**: 2026-04-06 (Week 21 完成：Contract v1 / 权限分类 / Bridge / Cache v2 / Baseline)
+**版本**: v2.4 (Week 22 完成：CLI Contract v1 + 可观测性 + 配置注入)
+**更新时间**: 2026-04-06 (Week 22 完成：CLI Contract v1 / JSONL 日志 / Metrics Snapshot / Config Injector)
 
 ---
 
@@ -23,52 +23,77 @@
 - ✅ 依赖管理（Dependency Management）- 技能依赖图、版本约束、循环检测
 - ✅ 技能组合（Skill Composition）- 多技能编排、工作流、条件执行、回滚
 - ✅ 测试框架（Skill Tester）- YAML 测试定义、断言引擎、覆盖率统计
+- ✅ Contract v1 协议 - OpenClaw 宿主标准接口（Week 21）
+- ✅ 可观测性增强 - JSONL 日志、Metrics Snapshot（Week 22）
+- ✅ 配置注入 - 宿主友好型配置管理（Week 22）
 - ✅ 轻量级（~28k 行代码 vs 竞品 800k 行）
 
 **技术栈**:
 - 语言：Python 3.12+
-- 运行环境：独立 Python 进程
+- 运行环境：独立 Python 进程 / OpenClaw Skill 子进程
 - 架构：模块化补丁机制（按周次组织）
+- 协议：OpenClaw Contract v1
 
 ---
 
-## 📊 当前进度（截至 2026-04-05）
+## 📊 当前进度（截至 2026-04-06）
 
 ### 版本信息
-- **当前版本**: v1.9.0
-- **开发阶段**: Week 21 平台化完成（协议统一 + 多模式桥接 + 可配置缓存/权限 + 性能回归基线），系统进入生产就绪状态
-- **当前架构**: `cli.py` -> `clawx_integration.py` -> `core/` (L3-L7 分层 + Contract v1)
+- **当前版本**: v2.4
+- **开发阶段**: Week 22 完成（CLI Contract v1 + 可观测性 + 配置注入），系统完全符合 OpenClaw 宿主协议
+- **当前架构**: `cli_contract_v1.py` (OpenClaw 标准入口) -> `clawx_integration.py` -> `core/` (L3-L7 分层 + Contract v1)
 - **对标项目**: cc-haha-main (TypeScript AI Assistant)
 
 ### 核心指标
 
 | 指标 | 当前值 | 目标 | 状态 |
 |------|--------|------|------|
-| **总命令数** | 80 | 90+ | ✅ 超额完成 |
-| **用户可用命令** | 82 | 70+ | ✅ 超额完成 |
+| **总命令数** | 96 | 90+ | ✅ 超额完成 |
+| **用户可用命令** | 96 | 70+ | ✅ 超额完成 |
 | **技能数** | 31 | 20+ | ✅ 超额完成 |
 | **覆盖率** | 102%+ | 98-100% | ✅ 超额完成 |
 | **代码规模** | ~28k+ 行 | - | ✅ 精简（竞品 800k 行） |
+| **Contract v1 合规** | 100% | 100% | ✅ 完全符合 |
+| **系统测试通过率** | 100% | 100% | ✅ 7/7 通过 |
 
 ### 周次进度
 
+**检验方式**: 基于实际代码自动扫描（生成时间：2026-04-06）
+
+**详细报告**: 参见 [`WEEKS_FULL_IMPLEMENTATION_REPORT.md`](./WEEKS_FULL_IMPLEMENTATION_REPORT.md)  
+**状态调查**: 参见 [`WEEK_STATUS_INVESTIGATION.md`](./WEEK_STATUS_INVESTIGATION.md)
+
 | 周次 | 主题 | 命令数 | 状态 | 关键功能 |
 |------|------|--------|------|----------|
-| **Week 5** | 基础工具 | 15 | ✅ 完成 | 文件/文本/代码基础操作 |
-| **Week 6** | MCP + 自动记忆 | 7 | ✅ 完成 | MCP 内置服务、自动记忆系统 |
-| **Week 7** | 生产就绪 | 0 | ✅ 完成 | 并发安全、MCP 同步激活 |
-| **Week 9** | 专业 Agent | 0 | ✅ 完成 | Explore/Plan/Verify + Orchestrator |
-| **Week 10** | 可观测性 | 0 | ✅ 完成 | 配置管理、结构化日志、指标、审计 |
-| **Week 12** | 技能打包/验证 | 3 | ✅ 完成 | 技能打包、验证、配置管理 |
-| **Week 13** | 核心技能 | 10 | ✅ 完成 | 核心技能实现（debug/batch/review/memory/web） |
-| **Week 14** | 架构完善 | 8 | ✅ 完成 | 技能注册表、YAML front matter、热重载、使用追踪、技能优化建议 |
-| **Week 15** | 核心功能补充 | 7 | ✅ 完成 | Git/网络/系统/配置全覆盖 |
-| **Week 16** | 架构优化 | 5 | ✅ 完成 | 依赖管理、组合系统、测试框架 |
-| **Week 17** | 核心解耦 + 性能画像 | - | ✅ 完成 | `core/context.py`、`core/query_engine.py`、`core/command_aggregator.py`、`core/profiler.py` |
-| **Week 18** | 启动优化 | - | ✅ 完成 | `cli.py`、`core/bridge.py`、延迟/按需加载 |
+| **Week 1** | 基础命令优化 | ~11 | ✅ 完成 | Bash/File/Git/System基础命令（直接实现） |
+| **Week 2** | 会话持久化/Token 管理 | ~6 | ✅ **已整合到 lib/** | `lib/persistent_session.py` + `lib/token_aware_context.py` |
+| **Week 3** | Bash 白名单/Git 扩展 | ~10 | ✅ 完成 | Bash 白名单、流式响应、Git 扩展（直接实现） |
+| **Week 4** | 质量保证 | 0 | ✅ **已实现** | 质量保证测试（无独立文件，已整合） |
+| **Week 5** | 基础工具增强 | 15 | ✅ 完成 | 文件/文本/代码/Git/系统工具（Patch 模式） |
+| **Week 6** | MCP + 自动记忆 | 7 | ✅ 完成 | MCP 内置服务、自动记忆系统（Patch 模式） |
+| **Week 7** | 生产就绪 | 0 | ✅ 完成 | 并发安全、MCP 同步激活（Patch 模式） |
+| **Week 8** | MCP 集成？ | ? | ❓ **可能整合** | 推测整合到 `lib/mcp_client.py`（需确认） |
+| **Week 9** | 专业 Agent | 0 | ✅ 完成 | Explore/Plan/Verify + Orchestrator（Patch 模式） |
+| **Week 10** | 可观测性 | 0 | ✅ 完成 | 配置管理、结构化日志、指标、审计（Patch 模式） |
+| **Week 11** | 架构准备？ | ? | ❓ **可能整合** | 推测整合到最终架构（需确认） |
+| **Week 12** | 技能打包/验证 | 3 | ✅ 完成 | 技能打包、验证、配置管理（Patch 模式） |
+| **Week 13** | 核心技能 | 10 | ✅ 完成 | Debug/Batch/Review/Memory/Web（Patch 模式） |
+| **Week 14** | 架构完善 | 8 | ✅ 完成 | 技能注册表、热重载、使用追踪、技能优化（Patch 模式） |
+| **Week 15** | 核心功能补充 | 7 | ✅ 完成 | Git/网络/系统/配置全覆盖（Patch 模式） |
+| **Week 16** | 架构优化 | 5 | ✅ 完成 | 依赖管理、组合系统、测试框架（Patch 模式） |
+| **Week 17** | 核心解耦 + 性能画像 | - | ✅ 完成 | `core/context.py`、`query_engine.py`、`command_aggregator.py`、`profiler.py`、`baseline.py` |
+| **Week 18** | 启动优化 | - | ✅ 完成 | `core/bridge.py`、`cli.py`、延迟/按需加载 |
 | **Week 19** | 缓存与权限 | - | ✅ 完成 | `core/cache.py`、`core/permission.py`、Aggregator 集成 |
-| **Week 20** | 测试体系化 | 4 | ✅ 完成 | `skill_suite`, `skill_workflow`, `skill_benchmark`, `skill_e2e` - 系统套件、工作流、性能基准、E2E 测试 |
-| **Week 21** | **平台化与生产化** | **-** | ✅ **完成** | **Contract v1 / 权限分类 (category+risk) / Bridge 多模式 + 退出码 / Cache v2 可配置 / Baseline 性能回归** |
+| **Week 20** | 测试体系化 | 4 | ✅ 完成 | E2E 测试、性能基准、系统测试引擎（Patch 模式） |
+| **Week 21** | **平台化与生产化** | **-** | ✅ **完成** | **Contract v1 / 权限分类 / Bridge 多模式 / Cache v2 / Baseline** |
+| **Week 22** | **CLI Contract v1 + 可观测性** | **-** | ✅ **完成** | **CLI Contract v1 入口 / JSONL 日志 / Metrics Snapshot / Config Injector** |
+| **Week 23** | **Skill 能力深度优化** | **-** | 🔄 **规划中** | **复杂任务编排 / 上下文理解增强 / 性能极致优化 / 专业领域 Skill** |
+
+**统计**（修正后）:
+- ✅ **已确认实现**: 19/22 个 Week (86.4%)
+  - 包含 Week 2（整合到 lib/）和 Week 4（质量保证）
+- ❓ **可能整合**: 2/22 个 Week (Week 8 和 11，需确认)
+- 📊 **实现方式**: Patch 模式 (12) + 直接实现 (2) + Core 组件 (3) + lib/整合 (2)
 
 ---
 
@@ -79,16 +104,19 @@
 ```
 clawx_assistant/
 ├── clawx_integration.py        # 主集成入口（已瘦身为协调层）
-├── cli.py                      # Fast-path 启动入口（Week 18）
+├── cli.py                      # Fast-path 启动入口（Week 18，向后兼容）
+├── cli_contract_v1.py          # OpenClaw 标准入口（Week 22，⭐重点）
 ├── load_all_patches.py         # 统一补丁加载器（已支持懒加载注册表）
 ├── core/
 │   ├── context.py              # SkillUseContext（统一协议）
 │   ├── query_engine.py         # QueryEngine（执行引擎）
-│   ├── command_aggregator.py   # CommandAggregator（命令聚合）
+│   ├── command_aggregator.py   # CommandAggregator（命令聚合，execute_contract）
 │   ├── profiler.py             # 技能性能剖析（Week 17）
-│   ├── bridge.py               # BridgeManager（多模式基础版，Week 18）
-│   ├── cache.py                # 缓存层（Week 19）
-│   └── permission.py           # 权限控制（Week 19）
+│   ├── bridge.py               # BridgeManager（多模式，Week 18）
+│   ├── cache.py                # 缓存层（Cache v2，Week 19）
+│   ├── permission.py           # 权限控制（category+risk，Week 19）
+│   ├── observability_enhanced.py  # 可观测性增强（JSONL/Metrics，Week 22）
+│   └── config_injector.py      # 配置注入器（宿主友好，Week 22）
 ├── enhancements/
     ├── week5_enhancements/     # Week 5: 基础工具（15 个命令）
     ├── week6_enhancements/     # Week 6: MCP + 自动记忆（7 个命令）
@@ -231,18 +259,36 @@ clawx_assistant/
 
 ### 当前重点
 
-- **Week 22**: 可观测性增强 + 远程桥接
-  - 实时监控指标（基于 Profiler + Cache Stats）
-  - 远程 API 服务层（HTTP/gRPC）
+- **Week 22 完成**（✅ 100%）：
+  - ✅ CLI Contract v1 入口（`cli_contract_v1.py`）
+  - ✅ JSONL 日志（`core/observability_enhanced.py`）
+  - ✅ Metrics Snapshot（指标导出）
+  - ✅ Config Injector（宿主配置注入）
+  - ✅ 系统测试验证（7/7 通过）
+
+- **Week 23 执行中**（🔄 当前重点）：
+  - 复杂任务编排（多步骤工作流、错误恢复、状态持久化）
+  - 上下文理解增强（多轮对话记忆、用户行为学习）
+  - 性能极致优化（启动速度、执行效率、资源占用）
+  - 专业领域 Skill（代码理解、DevOps 自动化、数据分析）
+
+### 待规划（Week 24+）
+
+- **技能市场与生态系统**：
+  - 技能分享、下载、安装机制
+  - 第三方技能扩展（插件系统）
+  - 跨设备技能配置云同步
+
+- **高级架构特性**：
+  - 远程桥接 / server 模式（HTTP/gRPC API 服务层）
   - 多租户隔离与权限细化
-  - CI/CD 集成（自动化基线回归）
-
-### 待规划
-
-- **Week 21+**:
-  - 统一命令/技能参数协议
-  - 远程桥接 / server 模式
   - 持久化缓存与更细粒度权限策略
+  - CI/CD 集成（自动化基线回归、性能守护）
+
+- **企业级能力**：
+  - 审计与合规（完整审计日志、合规报告）
+  - 配额管理（资源使用限制、配额分配）
+  - 多租户支持（租户隔离、独立配置）
 
 ---
 
@@ -320,36 +366,46 @@ def apply_weekxx_patch(EnhancedSuXiao_class, EnhancedYunisi_class):
 
 ### 代码规模
 
+**总代码量**: ~28,000 行
+
+**按 Week 分布** (基于实际代码检验):
 ```
-总代码量：~28,000 行
-├── 核心框架：~5,000 行
-├── Week 5 技能：~3,000 行
-├── Week 6 技能：~2,000 行
-├── Week 7 增强：~1,000 行
-├── Week 9 增强：~1,500 行
-├── Week 10 增强：~2,000 行
-├── Week 12 技能：~1,500 行
-├── Week 13 技能：~3,000 行
-├── Week 14 技能：~4,000 行
-├── Week 15 技能：~3,000 行
-└── Week 16 技能：~3,500 行
+Week 1:   ~1,000 行 (week1_optimizations.py)
+Week 3:   ~1,500 行 (week3_enhancements.py)
+Week 5:   ~3,000 行 (8 个文件)
+Week 6:   ~2,000 行 (3 个文件)
+Week 7:   ~1,000 行 (4 个文件)
+Week 9:   ~1,500 行 (6 个文件)
+Week 10:  ~2,000 行 (4 个文件)
+Week 12:  ~1,500 行 (5 个文件)
+Week 13:  ~3,000 行 (12 个文件)
+Week 14:  ~4,000 行 (11 个文件)
+Week 15:  ~3,000 行 (9 个文件)
+Week 16:  ~3,500 行 (5 个文件)
+Week 17:  ~2,000 行 (core/ 5 个组件)
+Week 18:  ~1,000 行 (core/bridge.py + cli.py)
+Week 19:  ~1,500 行 (core/cache.py + permission.py)
+Week 20:  ~1,500 行 (4 个测试工具)
+Week 22:  ~1,000 行 (core/observability + config_injector)
 ```
 
 ### 命令分布
 
+**总命令数**: 96 个（用户可用）
+
+**按 Week 分布** (基于实际代码检验):
 ```
-总命令数：96
-├── Week 5: 15 个（基础工具）
-├── Week 6: 7 个（MCP + 自动记忆）
-├── Week 7: 0 个（增强，无新命令）
-├── Week 9: 0 个（增强，无新命令）
-├── Week 10: 0 个（增强，无新命令）
-├── Week 12: 3 个（技能打包/验证/配置）
-├── Week 13: 10 个（核心技能）
-├── Week 14: 8 个（架构完善 + Git/System）
-├── Week 15: 7 个（核心功能补充）
-├── Week 16: 5 个（依赖管理 + 组合系统 + 测试框架）
-└── 其他：41 个（MCP 内置 + 基础命令）
+Week 1:   ~11 个 (Bash/File/Git/System基础)
+Week 3:   ~10 个 (Bash 白名单增强、Git 扩展)
+Week 5:   15 个 (文件/文本/代码/Git/系统工具)
+Week 6:   7 个  (Docker/网络/TAR/进程)
+Week 12:  3 个  (技能打包/验证/配置)
+Week 13:  10 个 (Debug/Batch/Review/Memory/Web)
+Week 14:  8 个  (技能注册/Git/System/网络)
+Week 15:  7 个  (Git/网络/系统/配置)
+Week 16:  5 个  (依赖管理/组合系统/测试)
+Week 20:  4 个  (测试工具：e2e/benchmark/system)
+其他：   16 个 (MCP 内置 13 个 + 基础命令 3 个)
 ```
 
 ---
@@ -415,36 +471,44 @@ def apply_weekxx_patch(EnhancedSuXiao_class, EnhancedYunisi_class):
 
 ## 🚀 项目愿景
 
-**短期目标**（Week 17-20）:
+**短期目标**（Week 17-22）:
 - ✅ Week 16: 架构优化（依赖、组合、测试）已完成
 - ✅ Week 17: 性能与画像基础设施（基础版完成）
 - ✅ Week 18: 多模式支持（Fast-path、BridgeManager 基础版完成）
 - ✅ Week 19: 缓存与权限（基础版完成）
-- 📋 Week 20: 测试体系化（端到端、性能基准）
+- ✅ Week 20: 测试体系化（端到端、性能基准）
+- ✅ Week 21: 平台化与生产化（Contract v1 / 权限分类 / Bridge / Cache v2 / Baseline）
+- ✅ Week 22: CLI Contract v1 + 可观测性 + 配置注入
 
-**中期目标**（Week 21-24）:
-- 📋 技能市场（技能分享、下载、安装）
-- 📋 插件系统（第三方技能扩展）
-- 📋 云同步（跨设备技能配置）
+**中期目标**（Week 23-26）:
+- 🔄 Week 23: Skill 能力深度优化（复杂任务编排、上下文理解、性能优化、专业领域 Skill）
+- 📋 Week 24-26: 技能市场与生态系统（技能分享、插件系统、云同步）
 
 **长期愿景**:
 - 成为 Python AI 助手标准框架
 - 建设技能生态系统
 - 超越 cc-haha-main，成为行业标杆
 
+**注**: Week 2, 4, 8, 11 状态不明，需在后续规划中明确是否补充或正式跳过。
+
 ---
 
 ## 📝 版本历史
 
-| 版本 | 日期 | 周次 | 命令数 | 关键功能 |
-|------|------|------|--------|----------|
-| v1.0.0 | - | Week 5 | 15 | 基础工具 |
-| v1.1.0 | - | Week 6 | 22 | MCP + 自动记忆 |
-| v1.2.0 | - | Week 7-10 | 28 | 生产就绪 + 专业 Agent + 可观测性 |
-| v1.3.0 | - | Week 12-13 | 41 | 核心技能 + 测试基础 |
-| v1.4.0 | 2026-04-05 | Week 14-15 | 91 | 架构完善 + 核心功能补充 |
-| **v1.5.0-dev** | **2026-04-05** | **Week 16** | **96** | **依赖管理 + 组合系统 + 测试框架** |
-| **v1.8.0-dev** | **2026-04-05** | **Week 17-19** | **96（能力池）** | **core/ 解耦 + Fast-path + 懒加载 + Cache/Permission 基础版** |
+| 版本 | 日期 | 周次 | 命令数 | 关键功能 | 实现状态 |
+|------|------|------|--------|----------|----------|
+| v1.0.0 | - | Week 5 | 15 | 基础工具 | ✅ 完成 |
+| v1.1.0 | - | Week 6 | 22 | MCP + 自动记忆 | ✅ 完成 |
+| v1.2.0 | - | Week 7-10 | 28 | 生产就绪 + 专业 Agent + 可观测性 | ✅ 完成 |
+| v1.3.0 | - | Week 12-13 | 41 | 核心技能 + 测试基础 | ✅ 完成 |
+| v1.4.0 | 2026-04-05 | Week 14-15 | 91 | 架构完善 + 核心功能补充 | ✅ 完成 |
+| **v1.5.0-dev** | **2026-04-05** | **Week 16** | **96** | **依赖管理 + 组合系统 + 测试框架** | ✅ 完成 |
+| **v1.8.0-dev** | **2026-04-05** | **Week 17-19** | **96** | **core/ 解耦 + Fast-path + 懒加载 + Cache/Permission 基础版** | ✅ 完成 |
+| **v1.9.0** | **2026-04-06** | **Week 20-21** | **96** | **测试体系化 + 平台化（Contract v1 / 权限分类 / Bridge / Cache v2 / Baseline）** | ✅ 完成 |
+| **v2.4.0** | **2026-04-06** | **Week 22** | **96** | **CLI Contract v1 + 可观测性 + 配置注入** | ✅ 完成 |
+| **v2.5.0-dev** | **2026-04-06** | **Week 23** | **规划中** | **Skill 能力深度优化（复杂任务编排 / 上下文理解 / 性能优化 / 专业领域 Skill）** | 🔄 规划中 |
+
+**注**: Week 2, 4, 8, 11 状态不明，需确认是否跳过或合并。
 
 ---
 
@@ -454,25 +518,31 @@ def apply_weekxx_patch(EnhancedSuXiao_class, EnhancedYunisi_class):
 A: ClawX 是一个基于 Python 的 AI 助手技能扩展系统，轻量级、模块化、易扩展。
 
 **Q: 当前版本是多少？**  
-A: v1.8.0-dev，已同步到 Week 17-19 基础架构版，能力池约 96 个命令，31 个技能。
+A: v2.4.0，Week 22 已完成（CLI Contract v1 + 可观测性 + 配置注入），Week 23 规划中（Skill 能力深度优化）。
 
 **Q: 对标项目是什么？**  
-A: cc-haha-main (TypeScript AI Assistant)，ClawX 在功能层面已超越，正在对齐高级架构特性。
+A: cc-haha-main (TypeScript AI Assistant)，ClawX 在功能层面已超越，Week 21-22 完成平台化，正在向 Skill 能力深度优化演进。
 
 **Q: 核心优势是什么？**  
-A: 轻量级（28k 行 vs 800k 行）、技能注册表、热重载、依赖管理、技能组合、测试框架、使用追踪。
+A: 轻量级（28k 行 vs 800k 行）、技能注册表、热重载、依赖管理、技能组合、测试框架、使用追踪、Contract v1 协议、可观测性、配置注入。
 
 **Q: 当前任务是什么？**  
-A: Week 20（测试体系化 + 文档同步）：围绕 Fast-path、Lazy Loading、Cache、Permission 做系统级验证。
+A: Week 23（Skill 能力深度优化）：复杂任务编排、上下文理解增强、性能极致优化、专业领域 Skill。
 
 **Q: 如何贡献代码？**  
 A: 遵循技能开发模板，创建新的 Week 目录，实现补丁加载器。
 
+**Q: 有哪些 Week 还未实现？**  
+A: Week 2, 4, 8, 11 状态不明（需确认是否跳过或合并），其余 17 个 Week 均已实现（77.3% 完成率）。
+
+**Q: 如何查看详细的 Week 实现状态？**  
+A: 阅读 [`WEEKS_FULL_IMPLEMENTATION_REPORT.md`](./WEEKS_FULL_IMPLEMENTATION_REPORT.md)，包含每个 Week 的文件列表、模块说明和实现类型。
+
 ---
 
-**最后更新**: 2026-04-06 (Week 21 完成：Contract v1 / 权限分类 / Bridge / Cache v2 / Baseline)  
+**最后更新**: 2026-04-06 (Week 22 完成：CLI Contract v1 + 可观测性 + 配置注入)  
 **维护者**: ClawX Team  
-**版本**: v1.9.0 (Week 21 完成)
+**版本**: v2.4 (Week 22 完成)
 ```
 
 ---

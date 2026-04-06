@@ -1,1 +1,20 @@
-{}
+{
+  "c3bfe0ee-bb2a-4703-9c57-1fffcf6f524c": {
+    "requestId": "c3bfe0ee-bb2a-4703-9c57-1fffcf6f524c",
+    "deviceId": "1f3e927bec955ddb2fcb33f7d34ed18f377a566ed7620ecc9853170819350d3a",
+    "publicKey": "kp9U2DZf0Zb9z4N37-mPViyIDObJSLWhR5tK4c4o4lQ",
+    "platform": "linux",
+    "clientId": "cli",
+    "clientMode": "probe",
+    "role": "operator",
+    "roles": [
+      "operator"
+    ],
+    "scopes": [
+      "operator.read"
+    ],
+    "silent": false,
+    "isRepair": true,
+    "ts": 1775468104642
+  }
+}

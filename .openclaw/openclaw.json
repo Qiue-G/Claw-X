@@ -56,12 +56,12 @@
       "memory-lancedb-pro": {
         "enabled": true,
         "config": {
-          "dbPath": "${OPENCLAW_STATE_DIR}/memory_lancedb_pro.lance",
+          "dbPath": "/home/qiu/Git -project/claw-x/.openclaw/memory_lancedb_pro_2048.lance",
           "embedding": {
-            "apiKey": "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",
-            "model": "stepfun/step-3.5-flash:free",
+            "apiKey": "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",
+            "model": "nvidia/llama-nemotron-embed-vl-1b-v2:free",
             "baseUrl": "https://openrouter.ai/api/v1",
-            "dimensions": 1536
+            "dimensions": 2048
           },
           "autoRecall": true,
           "autoCapture": true
@@ -72,7 +72,6 @@
       "openclaw-weixin",
       "memory-lancedb-pro",
       "openclaw-lark",
-      "amazon-bedrock",
       "anthropic",
       "anthropic-vertex",
       "browser",
@@ -122,16 +121,6 @@
   },
   "models": {
     "providers": {
-      "custom-custom8a": {
-        "baseUrl": "https://openrouter.ai/api/v1",
-        "api": "openai-completions",
-        "models": [
-          {
-            "id": "stepfun/step-3.5-flash:free",
-            "name": "stepfun/step-3.5-flash:free"
-          }
-        ]
-      },
       "custom-custombc": {
         "baseUrl": "https://aicodelink.top/v1",
         "api": "openai-completions",
@@ -142,13 +131,14 @@
           }
         ]
       },
-      "custom-custom81": {
+      "custom-customd4": {
         "baseUrl": "https://openrouter.ai/api/v1",
         "api": "openai-completions",
+        "apiKey": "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",
         "models": [
           {
-            "id": "qwen/qwen3.6-plus:free",
-            "name": "qwen/qwen3.6-plus:free"
+            "id": "stepfun/step-3.5-flash:free",
+            "name": "stepfun/step-3.5-flash:free"
           }
         ]
       }
@@ -157,7 +147,7 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "custom-custom8a/stepfun/step-3.5-flash:free",
+        "primary": "custom-customd4/stepfun/step-3.5-flash:free",
         "fallbacks": []
       }
     }
